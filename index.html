@@ -3,24 +3,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CVPeptides — Research Grade Peptides</title>
+<title>SageBioLabs — Research Grade Peptides</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --cream: #F0EAE0;
-    --warm-white: #EDE6DA;
-    --gold: #C9A96E;
-    --gold-light: #E8D5B0;
-    --gold-dark: #A07840;
-    --charcoal: #1C1C1C;
-    --mid-gray: #6B6560;
-    --light-gray: #E8E3DC;
-    --terracotta: #C4704A;
-    --sage: #7A9E8E;
-    --deep-green: #2D4A3E;
+    --cream: #EEE9DE;
+    --warm-white: #F4F1EA;
+    --gold: #5A8A6A;
+    --gold-light: #A8D0B4;
+    --gold-dark: #3D6B52;
+    --charcoal: #2A3A2A;
+    --mid-gray: #5A6A58;
+    --light-gray: #D8E4D8;
+    --terracotta: #4A7A5A;
+    --sage: #7DB88A;
+    --deep-green: #2A3A2A;
     --red-warn: #C0392B;
-    --shadow: 0 8px 40px rgba(28,28,28,0.08);
-    --shadow-lg: 0 20px 60px rgba(28,28,28,0.12);
+    --shadow: 0 8px 40px rgba(38,78,58,0.09);
+    --shadow-lg: 0 20px 60px rgba(38,78,58,0.13);
+    --accent-gold: #C9A96E;
+    --accent-gold-light: #E8D5B0;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -31,60 +33,96 @@
   #age-gate {
     position: fixed;
     inset: 0;
-    background: var(--charcoal);
+    background: #EEE9DE;
     z-index: 9999;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-direction: column;
-    gap: 2rem;
+    gap: 1.5rem;
     padding: 2rem;
+    overflow: hidden;
   }
+
+  /* Sage branch SVG corners */
+  #age-gate .ag-branch {
+    position: absolute;
+    pointer-events: none;
+    opacity: 0.22;
+  }
+  #age-gate .ag-branch.tl { top: -10px; left: -10px; transform: rotate(0deg); }
+  #age-gate .ag-branch.tr { top: -10px; right: -10px; transform: scaleX(-1); }
+  #age-gate .ag-branch.bl { bottom: -10px; left: -10px; transform: scaleY(-1); }
+  #age-gate .ag-branch.br { bottom: -10px; right: -10px; transform: scale(-1,-1); }
 
   #age-gate .ag-logo {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 2.5rem;
-    font-weight: 300;
-    color: var(--gold);
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
+    font-size: 2.6rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    position: relative;
+    z-index: 1;
   }
 
-  #age-gate .ag-logo span { color: var(--warm-white); }
+  #age-gate .ag-logo .logo-sage { color: #4A7A5A; }
+  #age-gate .ag-logo .logo-bio  { color: #1B3A6B; }
+
+  #age-gate .ag-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: #7A8A78;
+    margin-top: -1rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  #age-gate .ag-divider {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #7DB88A, transparent);
+    position: relative;
+    z-index: 1;
+  }
 
   #age-gate .ag-box {
-    background: rgba(255,255,255,0.04);
-    border: 1px solid rgba(201,169,110,0.3);
-    border-radius: 16px;
-    padding: 3rem;
+    background: rgba(255,255,255,0.72);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(125,184,138,0.3);
+    border-radius: 20px;
+    padding: 2.8rem;
     max-width: 480px;
     width: 100%;
     text-align: center;
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 8px 40px rgba(38,78,58,0.08);
   }
 
   #age-gate h2 {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 1.8rem;
+    font-size: 1.9rem;
     font-weight: 400;
-    color: var(--warm-white);
-    margin-bottom: 1rem;
+    color: #2A3A2A;
+    margin-bottom: 0.8rem;
   }
 
   #age-gate p {
-    color: rgba(255,255,255,0.55);
-    font-size: 0.9rem;
-    line-height: 1.7;
-    margin-bottom: 2rem;
+    color: #5A6A58;
+    font-size: 0.88rem;
+    line-height: 1.75;
+    margin-bottom: 1.8rem;
   }
 
   #age-gate .ag-warning {
-    background: rgba(192,57,43,0.15);
-    border: 1px solid rgba(192,57,43,0.4);
-    border-radius: 8px;
-    padding: 1rem;
-    margin-bottom: 2rem;
+    background: rgba(180,60,40,0.07);
+    border: 1px solid rgba(180,60,40,0.2);
+    border-radius: 10px;
+    padding: 0.9rem 1rem;
+    margin-bottom: 1.8rem;
     font-size: 0.8rem;
-    color: #E8A09A;
+    color: #8A3A30;
     line-height: 1.6;
   }
 
@@ -93,15 +131,37 @@
     align-items: flex-start;
     gap: 0.75rem;
     text-align: left;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.2rem;
   }
 
-  #age-gate .ag-check input { margin-top: 3px; accent-color: var(--gold); }
-  #age-gate .ag-check label { font-size: 0.85rem; color: rgba(255,255,255,0.7); line-height: 1.5; cursor: pointer; }
+  #age-gate .ag-check input { margin-top: 3px; accent-color: #5A8A6A; }
+  #age-gate .ag-check label { font-size: 0.85rem; color: #4A5A48; line-height: 1.5; cursor: pointer; }
+
+  /* Sage green entry button */
+.btn-sage-enter {
+    background: linear-gradient(135deg, #5A8A6A, #3D6B52);
+    color: #fff;
+    border: none;
+    padding: 0.95rem 2.8rem;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(58,107,82,0.35);
+    margin-top: 0.5rem;
+  }
+  .btn-sage-enter:hover {
+    background: linear-gradient(135deg, #4A7A5A, #2D5A42);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 28px rgba(58,107,82,0.45);
+  }
 
   .btn-gold {
     background: linear-gradient(135deg, var(--gold), var(--gold-dark));
-    color: var(--charcoal);
+    color: #fff;
     border: none;
     padding: 0.9rem 2.5rem;
     border-radius: 50px;
@@ -115,7 +175,7 @@
     text-decoration: none;
   }
 
-  .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,169,110,0.4); }
+  .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(58,107,82,0.4); }
 
   .btn-outline {
     background: transparent;
@@ -132,7 +192,7 @@
     text-decoration: none;
   }
 
-  .btn-outline:hover { background: rgba(201,169,110,0.1); transform: translateY(-2px); }
+  .btn-outline:hover { background: rgba(90,138,106,0.1); transform: translateY(-2px); }
 
   /* ===== NAV ===== */
   nav {
@@ -149,23 +209,30 @@
     background: rgba(250,247,242,0.85);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    border-bottom: 1px solid rgba(201,169,110,0.1);
+    border-bottom: 1px solid rgba(90,138,106,0.1);
   }
 
   nav.scrolled {
     background: rgba(250,247,242,0.97);
     backdrop-filter: blur(24px);
     -webkit-backdrop-filter: blur(24px);
-    box-shadow: 0 2px 30px rgba(28,28,28,0.08);
+    box-shadow: 0 2px 30px rgba(38,78,58,0.1);
     padding: 0.9rem 4rem;
-    border-bottom: 1px solid rgba(201,169,110,0.15);
+    border-bottom: 1px solid rgba(90,138,106,0.15);
   }
+
+  /* ===== LOGO COLORS ===== */
+  .logo-sage { color: #5A8A6A; }
+  .logo-bio  { color: #1B3A6B; }
+
+  /* Override for dark backgrounds — keep colors vivid */
+  .coa-header-logo .logo-sage { color: #7DB88A; }
+  .coa-header-logo .logo-bio  { color: #6B9FDB; }
 
   .nav-logo {
     font-family: 'Cormorant Garamond', serif;
     font-size: 1.6rem;
     font-weight: 500;
-    color: var(--charcoal);
     letter-spacing: 0.1em;
     text-decoration: none;
     cursor: pointer;
@@ -173,16 +240,13 @@
   }
 
   .nav-logo:hover { opacity: 0.8; }
-  .nav-logo span { color: var(--gold-dark); }
 
-  nav.scrolled .nav-logo { color: var(--charcoal); }
-  nav.scrolled .nav-logo span { color: var(--gold-dark); }
-
-  nav.dark-page .nav-logo { color: var(--charcoal); }
-  nav.dark-page .nav-logo span { color: var(--gold-dark); }
-
-  nav.light-page .nav-logo { color: var(--charcoal); }
-  nav.light-page .nav-logo span { color: var(--gold-dark); }
+  nav.scrolled .nav-logo .logo-sage { color: #5A8A6A; }
+  nav.scrolled .nav-logo .logo-bio  { color: #1B3A6B; }
+  nav.dark-page .nav-logo .logo-sage { color: #5A8A6A; }
+  nav.dark-page .nav-logo .logo-bio  { color: #1B3A6B; }
+  nav.light-page .nav-logo .logo-sage { color: #5A8A6A; }
+  nav.light-page .nav-logo .logo-bio  { color: #1B3A6B; }
 
   .nav-links {
     display: flex;
@@ -234,7 +298,10 @@
   }
 
   /* ===== PAGES ===== */
-  .page { display: none; min-height: 100vh; }
+  .page { display: none; min-height: 100vh; position: relative; z-index: 2; }
+  /* Ensure all page sections sit above background decor layer */
+  .page section, .page > div { position: relative; z-index: 2; }
+
   .page.active { display: block; }
 
   /* ===== HERO 3-COLUMN ===== */
@@ -294,9 +361,9 @@
 
   .hero-cat-pill:hover {
     border-color: var(--gold);
-    background: rgba(201,169,110,0.07);
+    background: rgba(90,138,106,0.07);
     transform: translateX(4px);
-    box-shadow: 0 4px 16px rgba(201,169,110,0.2);
+    box-shadow: 0 4px 16px rgba(90,138,106,0.2);
   }
 
   .hcp-icon { font-size: 1rem; flex-shrink: 0; }
@@ -558,49 +625,80 @@
 
   .coa-actions { display: flex; gap: 1rem; margin-top: 1.5rem; }
 
+
+  /* Sage branches inside hero */
+  .hero-branch {
+    position: absolute;
+    pointer-events: none;
+    opacity: 0.15;
+    z-index: 0;
+  }
+  .hero-branch.tl { top: -10px; left: -10px; }
+  .hero-branch.tr { top: -10px; right: -10px; transform: scaleX(-1); }
+  .hero-branch.bl { bottom: -10px; left: -10px; transform: scaleY(-1); }
+  .hero-branch.br { bottom: -10px; right: -10px; transform: scale(-1,-1); }
+
   .hero-bg {
     position: absolute;
     inset: 0;
     background:
-      radial-gradient(ellipse 60% 50% at 80% 50%, rgba(201,169,110,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 50% at 80% 50%, rgba(90,138,106,0.12) 0%, transparent 70%),
       radial-gradient(ellipse 40% 60% at 10% 80%, rgba(122,158,142,0.08) 0%, transparent 60%);
   }
 
   .hero-grid {
     position: absolute;
     inset: 0;
-    background-image: linear-gradient(rgba(160,120,64,0.11) 1px, transparent 1px),
-                      linear-gradient(90deg, rgba(160,120,64,0.11) 1px, transparent 1px);
+    background-image: linear-gradient(rgba(74,122,90,0.16) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(74,122,90,0.16) 1px, transparent 1px);
     background-size: 60px 60px;
     pointer-events: none;
   }
 
   body {
     font-family: 'DM Sans', sans-serif;
+    position: relative;
     background-color: var(--cream);
-    background-image: linear-gradient(rgba(160,120,64,0.11) 1px, transparent 1px),
-                      linear-gradient(90deg, rgba(160,120,64,0.11) 1px, transparent 1px);
+    background-image: linear-gradient(rgba(74,122,90,0.16) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(74,122,90,0.16) 1px, transparent 1px);
     background-size: 60px 60px;
     color: var(--charcoal);
     overflow-x: hidden;
   }
 
-  .hero-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    background: rgba(201,169,110,0.12);
-    border: 1px solid rgba(201,169,110,0.3);
-    border-radius: 50px;
-    padding: 0.4rem 1rem;
-    font-size: 0.75rem;
-    font-weight: 500;
-    color: var(--gold-dark);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    margin-bottom: 2rem;
-    animation: fadeUp 0.8s ease forwards;
+  /* Fixed background decoration layer — above body bg, below all UI */
+  #bg-decor-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
   }
+
+  /* Scattered sage leaves tiled across the layer */
+  #bg-decor-layer::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900' viewBox='0 0 900 900'%3E%3Cg opacity='0.045'%3E%3Cellipse cx='120' cy='80' rx='28' ry='11' transform='rotate(-30 120 80)' fill='%233D6B52'/%3E%3Cline x1='120' y1='80' x2='92' y2='95' stroke='%233D6B52' stroke-width='1.2'/%3E%3Cellipse cx='480' cy='160' rx='32' ry='12' transform='rotate(15 480 160)' fill='%233D6B52'/%3E%3Cline x1='480' y1='160' x2='448' y2='172' stroke='%233D6B52' stroke-width='1.2'/%3E%3Cellipse cx='760' cy='55' rx='26' ry='10' transform='rotate(-50 760 55)' fill='%233D6B52'/%3E%3Cline x1='760' y1='55' x2='737' y2='67' stroke='%233D6B52' stroke-width='1.2'/%3E%3Cellipse cx='200' cy='320' rx='30' ry='11' transform='rotate(40 200 320)' fill='%233D6B52'/%3E%3Cline x1='200' y1='320' x2='172' y2='330' stroke='%233D6B52' stroke-width='1.2'/%3E%3Cellipse cx='650' cy='290' rx='34' ry='12' transform='rotate(-20 650 290)' fill='%233D6B52'/%3E%3Cline x1='650' y1='290' x2='618' y2='302' stroke='%233D6B52' stroke-width='1.2'/%3E%3Cellipse cx='850' cy='380' rx='28' ry='10' transform='rotate(55 850 380)' fill='%233D6B52'/%3E%3Cline x1='850' y1='380' x2='826' y2='392' stroke='%233D6B52' stroke-width='1.2'/%3E%3Cellipse cx='60' cy='530' rx='30' ry='11' transform='rotate(-10 60 530)' fill='%233D6B52'/%3E%3Cline x1='60' y1='530' x2='32' y2='541' stroke='%233D6B52' stroke-width='1.2'/%3E%3Cellipse cx='380' cy='470' rx='26' ry='10' transform='rotate(30 380 470)' fill='%233D6B52'/%3E%3Cline x1='380' y1='470' x2='356' y2='480' stroke='%233D6B52' stroke-width='1.2'/%3E%3Cellipse cx='730' cy='520' rx='32' ry='12' transform='rotate(-45 730 520)' fill='%233D6B52'/%3E%3Cline x1='730' y1='520' x2='700' y2='534' stroke='%233D6B52' stroke-width='1.2'/%3E%3Cellipse cx='280' cy='700' rx='29' ry='11' transform='rotate(20 280 700)' fill='%233D6B52'/%3E%3Cline x1='280' y1='700' x2='253' y2='711' stroke='%233D6B52' stroke-width='1.2'/%3E%3Cellipse cx='580' cy='740' rx='33' ry='12' transform='rotate(-35 580 740)' fill='%233D6B52'/%3E%3Cline x1='580' y1='740' x2='549' y2='753' stroke='%233D6B52' stroke-width='1.2'/%3E%3Cellipse cx='870' cy='680' rx='27' ry='10' transform='rotate(60 870 680)' fill='%233D6B52'/%3E%3Cline x1='870' y1='680' x2='847' y2='691' stroke='%233D6B52' stroke-width='1.2'/%3E%3Cellipse cx='150' cy='860' rx='31' ry='11' transform='rotate(-25 150 860)' fill='%233D6B52'/%3E%3Cline x1='150' y1='860' x2='121' y2='872' stroke='%233D6B52' stroke-width='1.2'/%3E%3Cellipse cx='460' cy='840' rx='28' ry='10' transform='rotate(10 460 840)' fill='%233D6B52'/%3E%3Cline x1='460' y1='840' x2='434' y2='850' stroke='%233D6B52' stroke-width='1.2'/%3E%3Cellipse cx='780' cy='870' rx='30' ry='11' transform='rotate(-60 780 870)' fill='%233D6B52'/%3E%3Cline x1='780' y1='870' x2='753' y2='882' stroke='%233D6B52' stroke-width='1.2'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 900px 900px;
+    pointer-events: none;
+  }
+
+  /* Body corner sage branches */
+  .body-branch {
+    position: absolute;
+    pointer-events: none;
+    opacity: 0.18;
+  }
+  .body-branch.tl { top: -10px; left: -10px; transform: rotate(0deg); }
+  .body-branch.tr { top: -10px; right: -10px; transform: scaleX(-1); }
+  .body-branch.bl { bottom: -10px; left: -10px; transform: scaleY(-1); }
+  .body-branch.br { bottom: -10px; right: -10px; transform: scale(-1,-1); }
+
+
+
 
   .hero-badge::before {
     content: '';
@@ -726,12 +824,12 @@
     border-color: var(--gold);
     color: var(--charcoal);
     transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(201,169,110,0.35);
+    box-shadow: 0 6px 16px rgba(58,107,82,0.35);
   }
 
   /* ===== TRUST BAR ===== */
   .trust-bar {
-    background: var(--charcoal);
+    background: linear-gradient(135deg, #2A3D2A 0%, #1E2E1E 100%);
     padding: 1.5rem 4rem;
     display: flex;
     align-items: center;
@@ -802,7 +900,7 @@
     left: 0;
     right: 0;
     height: 3px;
-    background: linear-gradient(90deg, var(--gold), var(--gold-dark));
+    background: linear-gradient(90deg, #5A8A6A, #3D6B52);
     transform: scaleX(0);
     transition: transform 0.3s ease;
   }
@@ -817,7 +915,7 @@
 
   /* ===== SHOP PAGE ===== */
   .shop-hero {
-    background: var(--charcoal);
+    background: linear-gradient(160deg, #2A3D2A 0%, #1A2E1A 100%);
     padding: 8rem 4rem 4rem;
     text-align: center;
   }
@@ -898,8 +996,9 @@
   }
 
   .sidebar-cat-btn:hover, .sidebar-cat-btn.active {
-    background: rgba(201,169,110,0.1);
-    color: var(--charcoal);
+    background: rgba(90,138,106,0.15);
+    color: #2A3D2A;
+    font-weight: 600;
   }
 
   .sidebar-cat-btn.active { font-weight: 500; }
@@ -949,14 +1048,14 @@
     position: absolute;
     bottom: 12px;
     left: 12px;
-    background: rgba(192,74,20,0.1);
-    color: #b84a0e;
+    background: rgba(58,107,82,0.1);
+    color: #3D6B52;
     font-size: 0.62rem;
     font-weight: 700;
     letter-spacing: 0.04em;
     padding: 0.25rem 0.6rem;
     border-radius: 50px;
-    border: 1px solid rgba(192,74,20,0.2);
+    border: 1px solid rgba(58,107,82,0.25);
   }
 
   .sidebar-cat-btn.popular-btn {
@@ -1016,7 +1115,7 @@
 
   .variant-btn:hover, .variant-btn.selected {
     border-color: var(--gold);
-    background: rgba(201,169,110,0.1);
+    background: rgba(90,138,106,0.1);
     color: var(--gold-dark);
   }
 
@@ -1142,8 +1241,8 @@
     position: absolute;
     top: 12px;
     left: 12px;
-    background: var(--gold);
-    color: var(--charcoal);
+    background: linear-gradient(135deg, #5A8A6A, #3D6B52);
+    color: #fff;
     font-size: 0.65rem;
     font-weight: 700;
     letter-spacing: 0.08em;
@@ -1187,7 +1286,7 @@
   }
 
   .add-to-cart {
-    background: var(--charcoal);
+    background: linear-gradient(135deg, #3D6B52, #2A4D3A);
     color: var(--warm-white);
     border: none;
     padding: 0.6rem 1.2rem;
@@ -1327,7 +1426,7 @@
     gap: 1rem;
   }
 
-  .payment-option.selected { border-color: var(--gold); background: rgba(201,169,110,0.06); }
+  .payment-option.selected { border-color: var(--gold); background: rgba(90,138,106,0.06); }
   .payment-option:hover { border-color: var(--gold-light); }
 
   .payment-option input { accent-color: var(--gold); }
@@ -1352,7 +1451,7 @@
     gap: 1rem;
   }
 
-  .shipping-option.selected { border-color: var(--gold); background: rgba(201,169,110,0.06); }
+  .shipping-option.selected { border-color: var(--gold); background: rgba(90,138,106,0.06); }
   .shipping-name { font-size: 0.9rem; font-weight: 500; color: var(--charcoal); flex: 1; }
   .shipping-time { font-size: 0.78rem; color: var(--mid-gray); }
   .shipping-price { font-family: 'DM Mono', monospace; font-size: 0.9rem; color: var(--charcoal); }
@@ -1405,7 +1504,7 @@
 
   /* ===== ABOUT PAGE ===== */
   .about-hero {
-    background: linear-gradient(135deg, var(--charcoal) 0%, #2a2520 100%);
+    background: linear-gradient(135deg, #2A3D2A 0%, #1a2520 100%);
     padding: 10rem 4rem 6rem;
     position: relative;
     overflow: hidden;
@@ -1418,7 +1517,7 @@
     right: -10%;
     width: 600px;
     height: 600px;
-    background: radial-gradient(circle, rgba(201,169,110,0.1) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(90,138,106,0.1) 0%, transparent 70%);
     border-radius: 50%;
   }
 
@@ -1495,12 +1594,12 @@
 
   .faq-item:hover {
     border-color: var(--gold-light);
-    box-shadow: 0 4px 20px rgba(201,169,110,0.1);
+    box-shadow: 0 4px 20px rgba(90,138,106,0.1);
   }
 
   .faq-item.open {
     border-color: var(--gold);
-    box-shadow: 0 4px 24px rgba(201,169,110,0.15);
+    box-shadow: 0 4px 24px rgba(90,138,106,0.15);
   }
 
   .faq-question {
@@ -1601,7 +1700,8 @@
   }
 
   .auth-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 400; color: var(--charcoal); margin-bottom: 0.3rem; text-align: center; }
-  .auth-logo span { color: var(--gold); }
+  .auth-logo .logo-sage { color: #5A8A6A; }
+  .auth-logo .logo-bio  { color: #1B3A6B; }
   .auth-subtitle { font-size: 0.85rem; color: var(--mid-gray); text-align: center; margin-bottom: 2rem; }
 
   .auth-tabs { display: flex; border-bottom: 1px solid var(--light-gray); margin-bottom: 2rem; }
@@ -1630,9 +1730,11 @@
 
   /* ===== FOOTER ===== */
   footer {
-    background: var(--charcoal);
-    color: rgba(255,255,255,0.6);
+    background: linear-gradient(160deg, #2A3D2A 0%, #1E2E1E 100%);
+    color: rgba(220,235,220,0.7);
     padding: 4rem;
+    position: relative;
+    overflow: hidden;
   }
 
   .footer-grid {
@@ -1643,16 +1745,17 @@
   }
 
   .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 400; color: var(--warm-white); margin-bottom: 1rem; }
-  .footer-logo span { color: var(--gold); }
-  .footer-tagline { font-size: 0.82rem; line-height: 1.7; max-width: 280px; margin-bottom: 1.5rem; }
+  .footer-logo .logo-sage { color: #7DB88A; }
+  .footer-logo .logo-bio  { color: #6B9FDB; }
+  .footer-tagline { font-size: 0.82rem; line-height: 1.7; max-width: 280px; margin-bottom: 1.5rem; color: rgba(200,225,200,0.65); }
 
-  .footer-col h4 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gold); font-weight: 600; margin-bottom: 1.2rem; }
-  .footer-col a { display: block; font-size: 0.82rem; color: rgba(255,255,255,0.5); text-decoration: none; margin-bottom: 0.6rem; cursor: pointer; transition: color 0.2s; }
-  .footer-col a:hover { color: var(--warm-white); }
+  .footer-col h4 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em; color: #7DB88A; font-weight: 600; margin-bottom: 1.2rem; }
+  .footer-col a { display: block; font-size: 0.82rem; color: rgba(200,225,200,0.6); text-decoration: none; margin-bottom: 0.6rem; cursor: pointer; transition: color 0.2s; }
+  .footer-col a:hover { color: #A8D8B0; }
 
-  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: gap: 1rem; }
-  .footer-disclaimer { font-size: 0.72rem; color: rgba(255,255,255,0.3); max-width: 600px; line-height: 1.7; }
-  .footer-copy { font-size: 0.75rem; color: rgba(255,255,255,0.3); }
+  .footer-bottom { border-top: 1px solid rgba(125,184,138,0.2); padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: gap: 1rem; }
+  .footer-disclaimer { font-size: 0.72rem; color: rgba(200,225,200,0.4); max-width: 600px; line-height: 1.7; }
+  .footer-copy { font-size: 0.75rem; color: rgba(200,225,200,0.4); }
 
   /* ===== CART SIDEBAR ===== */
   .cart-sidebar {
@@ -1663,7 +1766,7 @@
     height: 100vh;
     background: var(--warm-white);
     z-index: 300;
-    box-shadow: -20px 0 60px rgba(28,28,28,0.15);
+    box-shadow: -20px 0 60px rgba(38,78,58,0.15);
     transition: right 0.4s ease;
     display: flex;
     flex-direction: column;
@@ -1675,7 +1778,7 @@
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(28,28,28,0.5);
+    background: rgba(28,42,28,0.55);
     z-index: 250;
     backdrop-filter: blur(2px);
   }
@@ -1722,7 +1825,7 @@
 
   /* ===== DASHBOARD ===== */
   .dash-header {
-    background: var(--charcoal);
+    background: linear-gradient(160deg, #2A3D2A 0%, #1A2E1A 100%);
     padding: 6rem 4rem 3rem;
   }
 
@@ -1764,8 +1867,8 @@
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    background: rgba(201,169,110,0.15);
-    border: 1px solid rgba(201,169,110,0.3);
+    background: rgba(90,138,106,0.15);
+    border: 1px solid rgba(90,138,106,0.3);
     border-radius: 50px;
     padding: 0.5rem 1.2rem;
     font-size: 0.85rem;
@@ -1779,7 +1882,7 @@
   .points-progress-wrap { min-width: 260px; }
   .points-progress-label { font-size: 0.72rem; color: rgba(255,255,255,0.6); margin-bottom: 0.5rem; }
   .points-progress-bar { height: 6px; background: rgba(255,255,255,0.1); border-radius: 50px; overflow: hidden; margin-bottom: 0.4rem; }
-  .points-progress-fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold-dark)); border-radius: 50px; transition: width 0.8s ease; }
+  .points-progress-fill { height: 100%; background: linear-gradient(90deg, #5A8A6A, #3D6B52); border-radius: 50px; transition: width 0.8s ease; }
   .points-progress-next { font-size: 0.7rem; color: rgba(255,255,255,0.4); }
 
   .dash-section {
@@ -1842,7 +1945,7 @@
     font-weight: 700;
   }
 
-  .rtc-badge.unlocked-badge { background: rgba(201,169,110,0.15); color: var(--gold-dark); }
+  .rtc-badge.unlocked-badge { background: rgba(90,138,106,0.15); color: var(--gold-dark); }
   .rtc-badge.current-badge { background: rgba(45,74,62,0.15); color: var(--deep-green); }
 
   /* DASH TABS */
@@ -1911,7 +2014,7 @@
   }
 
   .status-delivered { background: rgba(45,74,62,0.1); color: var(--deep-green); }
-  .status-processing { background: rgba(201,169,110,0.15); color: var(--gold-dark); }
+  .status-processing { background: rgba(90,138,106,0.15); color: var(--gold-dark); }
   .status-shipped { background: rgba(100,130,200,0.1); color: #4a6ab5; }
 
   .order-arrow { color: var(--mid-gray); font-size: 0.8rem; transition: transform 0.2s; }
@@ -1963,7 +2066,7 @@
   }
 
   .redeem-card.available { border-color: var(--gold); cursor: pointer; }
-  .redeem-card.available:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(201,169,110,0.15); }
+  .redeem-card.available:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(90,138,106,0.15); }
   .redeem-card.locked-reward { opacity: 0.5; }
 
   .rc-icon { font-size: 1.8rem; margin-bottom: 0.75rem; }
@@ -1971,7 +2074,7 @@
   .rc-cost { font-family: 'DM Mono', monospace; font-size: 0.78rem; color: var(--gold-dark); font-weight: 600; margin-bottom: 0.5rem; }
   .rc-desc { font-size: 0.78rem; color: var(--mid-gray); line-height: 1.6; margin-bottom: 1rem; }
   .rc-btn { width: 100%; padding: 0.6rem; border-radius: 8px; border: 1.5px solid var(--gold); background: transparent; color: var(--gold-dark); font-family: 'DM Sans', sans-serif; font-size: 0.8rem; font-weight: 500; cursor: pointer; transition: all 0.2s; }
-  .rc-btn:hover { background: var(--gold); color: var(--charcoal); }
+  .rc-btn:hover { background: var(--gold); color: #fff; }
   .rc-btn:disabled { border-color: var(--light-gray); color: var(--mid-gray); cursor: not-allowed; }
   .rc-btn:disabled:hover { background: transparent; }
   /* ===== PRODUCT RATINGS ===== */
@@ -2107,7 +2210,7 @@
   }
 
   .rpf-pill:hover { border-color: var(--gold); color: var(--charcoal); }
-  .rpf-pill.active { background: var(--charcoal); border-color: var(--charcoal); color: var(--warm-white); }
+  .rpf-pill.active { background: linear-gradient(135deg, #5A8A6A, #3D6B52); border-color: #3D6B52; color: #fff; }
 
   .rpf-select {
     background: var(--cream);
@@ -2146,7 +2249,7 @@
 
   /* ===== POLICY PAGES ===== */
   .policy-hero {
-    background: var(--charcoal);
+    background: linear-gradient(160deg, #2A3D2A 0%, #1A2E1A 100%);
     padding: 8rem 6rem 4rem;
     color: var(--warm-white);
   }
@@ -2511,7 +2614,7 @@
     white-space: nowrap;
   }
 
-  .addon-btn:hover { background: var(--gold); color: var(--charcoal); }
+  .addon-btn:hover { background: var(--gold); color: #fff; }
 
   .addon-btn.added-btn {
     background: rgba(122,158,142,0.15);
@@ -2529,8 +2632,8 @@
 
   .addon-feature-tag {
     font-size: 0.62rem;
-    background: rgba(201,169,110,0.1);
-    border: 1px solid rgba(201,169,110,0.2);
+    background: rgba(90,138,106,0.1);
+    border: 1px solid rgba(90,138,106,0.2);
     color: var(--gold-dark);
     border-radius: 4px;
     padding: 0.15rem 0.45rem;
@@ -2554,12 +2657,211 @@
 </head>
 <body>
 
-<!-- AGE GATE -->
+<div id="bg-decor-layer">
+
+<!-- Body corner sage branches -->
+<svg class="body-branch tl" width="320" height="320" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M10 310 Q40 240 80 180 Q120 120 160 60 Q180 30 200 10" stroke="#3D6B52" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <path d="M55 220 Q80 200 110 185 Q130 175 155 170" stroke="#3D6B52" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  <path d="M90 165 Q110 148 135 138 Q155 130 178 125" stroke="#3D6B52" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  <path d="M125 115 Q142 100 162 90 Q178 82 198 78" stroke="#3D6B52" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+  <ellipse cx="118" cy="182" rx="12" ry="5" transform="rotate(-20 118 182)" fill="#4A7A5A"/>
+  <ellipse cx="136" cy="175" rx="11" ry="4.5" transform="rotate(-15 136 175)" fill="#5A8A6A"/>
+  <ellipse cx="155" cy="169" rx="10" ry="4" transform="rotate(-10 155 169)" fill="#4A7A5A"/>
+  <ellipse cx="100" cy="190" rx="9" ry="4" transform="rotate(-30 100 190)" fill="#6A9A7A"/>
+  <ellipse cx="143" cy="135" rx="11" ry="4.5" transform="rotate(-18 143 135)" fill="#5A8A6A"/>
+  <ellipse cx="161" cy="128" rx="10" ry="4" transform="rotate(-12 161 128)" fill="#4A7A5A"/>
+  <ellipse cx="178" cy="123" rx="9" ry="3.5" transform="rotate(-8 178 123)" fill="#6A9A7A"/>
+  <ellipse cx="168" cy="88" rx="10" ry="4" transform="rotate(-15 168 88)" fill="#5A8A6A"/>
+  <ellipse cx="185" cy="81" rx="9" ry="3.5" transform="rotate(-10 185 81)" fill="#4A7A5A"/>
+  <ellipse cx="48" cy="255" rx="13" ry="5.5" transform="rotate(-40 48 255)" fill="#4A7A5A"/>
+  <ellipse cx="68" cy="232" rx="12" ry="5" transform="rotate(-35 68 232)" fill="#5A8A6A"/>
+  <ellipse cx="100" cy="195" rx="11" ry="4.5" transform="rotate(-28 100 195)" fill="#6A9A7A"/>
+  <ellipse cx="130" cy="152" rx="10" ry="4" transform="rotate(-22 130 152)" fill="#4A7A5A"/>
+  <ellipse cx="158" cy="112" rx="9" ry="3.5" transform="rotate(-16 158 112)" fill="#5A8A6A"/>
+  <ellipse cx="178" cy="78" rx="8" ry="3" transform="rotate(-10 178 78)" fill="#6A9A7A"/>
+  <circle cx="160" cy="60" r="3.5" fill="#7DB88A"/>
+  <circle cx="170" cy="52" r="2.5" fill="#5A8A6A"/>
+  <circle cx="152" cy="55" r="2" fill="#7DB88A"/>
+</svg>
+
+<svg class="body-branch tr" width="320" height="320" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M10 310 Q40 240 80 180 Q120 120 160 60 Q180 30 200 10" stroke="#3D6B52" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <path d="M55 220 Q80 200 110 185 Q130 175 155 170" stroke="#3D6B52" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  <path d="M90 165 Q110 148 135 138 Q155 130 178 125" stroke="#3D6B52" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  <path d="M125 115 Q142 100 162 90 Q178 82 198 78" stroke="#3D6B52" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+  <ellipse cx="118" cy="182" rx="12" ry="5" transform="rotate(-20 118 182)" fill="#4A7A5A"/>
+  <ellipse cx="136" cy="175" rx="11" ry="4.5" transform="rotate(-15 136 175)" fill="#5A8A6A"/>
+  <ellipse cx="155" cy="169" rx="10" ry="4" transform="rotate(-10 155 169)" fill="#4A7A5A"/>
+  <ellipse cx="100" cy="190" rx="9" ry="4" transform="rotate(-30 100 190)" fill="#6A9A7A"/>
+  <ellipse cx="143" cy="135" rx="11" ry="4.5" transform="rotate(-18 143 135)" fill="#5A8A6A"/>
+  <ellipse cx="161" cy="128" rx="10" ry="4" transform="rotate(-12 161 128)" fill="#4A7A5A"/>
+  <ellipse cx="178" cy="123" rx="9" ry="3.5" transform="rotate(-8 178 123)" fill="#6A9A7A"/>
+  <ellipse cx="168" cy="88" rx="10" ry="4" transform="rotate(-15 168 88)" fill="#5A8A6A"/>
+  <ellipse cx="185" cy="81" rx="9" ry="3.5" transform="rotate(-10 185 81)" fill="#4A7A5A"/>
+  <ellipse cx="48" cy="255" rx="13" ry="5.5" transform="rotate(-40 48 255)" fill="#4A7A5A"/>
+  <ellipse cx="68" cy="232" rx="12" ry="5" transform="rotate(-35 68 232)" fill="#5A8A6A"/>
+  <ellipse cx="100" cy="195" rx="11" ry="4.5" transform="rotate(-28 100 195)" fill="#6A9A7A"/>
+  <ellipse cx="130" cy="152" rx="10" ry="4" transform="rotate(-22 130 152)" fill="#4A7A5A"/>
+  <ellipse cx="158" cy="112" rx="9" ry="3.5" transform="rotate(-16 158 112)" fill="#5A8A6A"/>
+  <ellipse cx="178" cy="78" rx="8" ry="3" transform="rotate(-10 178 78)" fill="#6A9A7A"/>
+  <circle cx="160" cy="60" r="3.5" fill="#7DB88A"/>
+  <circle cx="170" cy="52" r="2.5" fill="#5A8A6A"/>
+  <circle cx="152" cy="55" r="2" fill="#7DB88A"/>
+</svg>
+
+<svg class="body-branch bl" width="320" height="320" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M10 310 Q40 240 80 180 Q120 120 160 60 Q180 30 200 10" stroke="#3D6B52" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <path d="M55 220 Q80 200 110 185 Q130 175 155 170" stroke="#3D6B52" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  <path d="M90 165 Q110 148 135 138 Q155 130 178 125" stroke="#3D6B52" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  <path d="M125 115 Q142 100 162 90 Q178 82 198 78" stroke="#3D6B52" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+  <ellipse cx="118" cy="182" rx="12" ry="5" transform="rotate(-20 118 182)" fill="#4A7A5A"/>
+  <ellipse cx="136" cy="175" rx="11" ry="4.5" transform="rotate(-15 136 175)" fill="#5A8A6A"/>
+  <ellipse cx="155" cy="169" rx="10" ry="4" transform="rotate(-10 155 169)" fill="#4A7A5A"/>
+  <ellipse cx="100" cy="190" rx="9" ry="4" transform="rotate(-30 100 190)" fill="#6A9A7A"/>
+  <ellipse cx="143" cy="135" rx="11" ry="4.5" transform="rotate(-18 143 135)" fill="#5A8A6A"/>
+  <ellipse cx="161" cy="128" rx="10" ry="4" transform="rotate(-12 161 128)" fill="#4A7A5A"/>
+  <ellipse cx="178" cy="123" rx="9" ry="3.5" transform="rotate(-8 178 123)" fill="#6A9A7A"/>
+  <ellipse cx="168" cy="88" rx="10" ry="4" transform="rotate(-15 168 88)" fill="#5A8A6A"/>
+  <ellipse cx="185" cy="81" rx="9" ry="3.5" transform="rotate(-10 185 81)" fill="#4A7A5A"/>
+  <ellipse cx="48" cy="255" rx="13" ry="5.5" transform="rotate(-40 48 255)" fill="#4A7A5A"/>
+  <ellipse cx="68" cy="232" rx="12" ry="5" transform="rotate(-35 68 232)" fill="#5A8A6A"/>
+  <ellipse cx="100" cy="195" rx="11" ry="4.5" transform="rotate(-28 100 195)" fill="#6A9A7A"/>
+  <ellipse cx="130" cy="152" rx="10" ry="4" transform="rotate(-22 130 152)" fill="#4A7A5A"/>
+  <ellipse cx="158" cy="112" rx="9" ry="3.5" transform="rotate(-16 158 112)" fill="#5A8A6A"/>
+  <ellipse cx="178" cy="78" rx="8" ry="3" transform="rotate(-10 178 78)" fill="#6A9A7A"/>
+  <circle cx="160" cy="60" r="3.5" fill="#7DB88A"/>
+  <circle cx="170" cy="52" r="2.5" fill="#5A8A6A"/>
+  <circle cx="152" cy="55" r="2" fill="#7DB88A"/>
+</svg>
+
+<svg class="body-branch br" width="320" height="320" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M10 310 Q40 240 80 180 Q120 120 160 60 Q180 30 200 10" stroke="#3D6B52" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <path d="M55 220 Q80 200 110 185 Q130 175 155 170" stroke="#3D6B52" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  <path d="M90 165 Q110 148 135 138 Q155 130 178 125" stroke="#3D6B52" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  <path d="M125 115 Q142 100 162 90 Q178 82 198 78" stroke="#3D6B52" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+  <ellipse cx="118" cy="182" rx="12" ry="5" transform="rotate(-20 118 182)" fill="#4A7A5A"/>
+  <ellipse cx="136" cy="175" rx="11" ry="4.5" transform="rotate(-15 136 175)" fill="#5A8A6A"/>
+  <ellipse cx="155" cy="169" rx="10" ry="4" transform="rotate(-10 155 169)" fill="#4A7A5A"/>
+  <ellipse cx="100" cy="190" rx="9" ry="4" transform="rotate(-30 100 190)" fill="#6A9A7A"/>
+  <ellipse cx="143" cy="135" rx="11" ry="4.5" transform="rotate(-18 143 135)" fill="#5A8A6A"/>
+  <ellipse cx="161" cy="128" rx="10" ry="4" transform="rotate(-12 161 128)" fill="#4A7A5A"/>
+  <ellipse cx="178" cy="123" rx="9" ry="3.5" transform="rotate(-8 178 123)" fill="#6A9A7A"/>
+  <ellipse cx="168" cy="88" rx="10" ry="4" transform="rotate(-15 168 88)" fill="#5A8A6A"/>
+  <ellipse cx="185" cy="81" rx="9" ry="3.5" transform="rotate(-10 185 81)" fill="#4A7A5A"/>
+  <ellipse cx="48" cy="255" rx="13" ry="5.5" transform="rotate(-40 48 255)" fill="#4A7A5A"/>
+  <ellipse cx="68" cy="232" rx="12" ry="5" transform="rotate(-35 68 232)" fill="#5A8A6A"/>
+  <ellipse cx="100" cy="195" rx="11" ry="4.5" transform="rotate(-28 100 195)" fill="#6A9A7A"/>
+  <ellipse cx="130" cy="152" rx="10" ry="4" transform="rotate(-22 130 152)" fill="#4A7A5A"/>
+  <ellipse cx="158" cy="112" rx="9" ry="3.5" transform="rotate(-16 158 112)" fill="#5A8A6A"/>
+  <ellipse cx="178" cy="78" rx="8" ry="3" transform="rotate(-10 178 78)" fill="#6A9A7A"/>
+  <circle cx="160" cy="60" r="3.5" fill="#7DB88A"/>
+  <circle cx="170" cy="52" r="2.5" fill="#5A8A6A"/>
+  <circle cx="152" cy="55" r="2" fill="#7DB88A"/>
+</svg>
+
+</div><!-- end bg-decor-layer -->
+
 <div id="age-gate">
-  <div class="ag-logo">CV<span>Peptides</span></div>
+
+  <!-- Sage branch corner decorations -->
+  <svg class="ag-branch tl" width="320" height="320" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Main stem -->
+    <path d="M10 310 Q40 240 80 180 Q120 120 160 60 Q180 30 200 10" stroke="#3D6B52" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <!-- Branch 1 -->
+    <path d="M55 220 Q80 200 110 185 Q130 175 155 170" stroke="#3D6B52" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <!-- Branch 2 -->
+    <path d="M90 165 Q110 148 135 138 Q155 130 178 125" stroke="#3D6B52" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    <!-- Branch 3 -->
+    <path d="M125 115 Q142 100 162 90 Q178 82 198 78" stroke="#3D6B52" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+    <!-- Leaves on branch 1 -->
+    <ellipse cx="118" cy="182" rx="12" ry="5" transform="rotate(-20 118 182)" fill="#4A7A5A"/>
+    <ellipse cx="136" cy="175" rx="11" ry="4.5" transform="rotate(-15 136 175)" fill="#5A8A6A"/>
+    <ellipse cx="155" cy="169" rx="10" ry="4" transform="rotate(-10 155 169)" fill="#4A7A5A"/>
+    <ellipse cx="100" cy="190" rx="9" ry="4" transform="rotate(-30 100 190)" fill="#6A9A7A"/>
+    <!-- Leaves on branch 2 -->
+    <ellipse cx="143" cy="135" rx="11" ry="4.5" transform="rotate(-18 143 135)" fill="#5A8A6A"/>
+    <ellipse cx="161" cy="128" rx="10" ry="4" transform="rotate(-12 161 128)" fill="#4A7A5A"/>
+    <ellipse cx="178" cy="123" rx="9" ry="3.5" transform="rotate(-8 178 123)" fill="#6A9A7A"/>
+    <!-- Leaves on branch 3 -->
+    <ellipse cx="168" cy="88" rx="10" ry="4" transform="rotate(-15 168 88)" fill="#5A8A6A"/>
+    <ellipse cx="185" cy="81" rx="9" ry="3.5" transform="rotate(-10 185 81)" fill="#4A7A5A"/>
+    <!-- Leaves on main stem -->
+    <ellipse cx="48" cy="255" rx="13" ry="5.5" transform="rotate(-40 48 255)" fill="#4A7A5A"/>
+    <ellipse cx="68" cy="232" rx="12" ry="5" transform="rotate(-35 68 232)" fill="#5A8A6A"/>
+    <ellipse cx="100" cy="195" rx="11" ry="4.5" transform="rotate(-28 100 195)" fill="#6A9A7A"/>
+    <ellipse cx="130" cy="152" rx="10" ry="4" transform="rotate(-22 130 152)" fill="#4A7A5A"/>
+    <ellipse cx="158" cy="112" rx="9" ry="3.5" transform="rotate(-16 158 112)" fill="#5A8A6A"/>
+    <ellipse cx="178" cy="78" rx="8" ry="3" transform="rotate(-10 178 78)" fill="#6A9A7A"/>
+    <!-- Small berries/buds -->
+    <circle cx="160" cy="60" r="3.5" fill="#7DB88A"/>
+    <circle cx="170" cy="52" r="2.5" fill="#5A8A6A"/>
+    <circle cx="152" cy="55" r="2" fill="#7DB88A"/>
+  </svg>
+
+  <svg class="ag-branch tr" width="320" height="320" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M10 310 Q40 240 80 180 Q120 120 160 60 Q180 30 200 10" stroke="#3D6B52" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M55 220 Q80 200 110 185 Q130 175 155 170" stroke="#3D6B52" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <path d="M90 165 Q110 148 135 138 Q155 130 178 125" stroke="#3D6B52" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    <path d="M125 115 Q142 100 162 90 Q178 82 198 78" stroke="#3D6B52" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+    <ellipse cx="118" cy="182" rx="12" ry="5" transform="rotate(-20 118 182)" fill="#4A7A5A"/>
+    <ellipse cx="136" cy="175" rx="11" ry="4.5" transform="rotate(-15 136 175)" fill="#5A8A6A"/>
+    <ellipse cx="155" cy="169" rx="10" ry="4" transform="rotate(-10 155 169)" fill="#4A7A5A"/>
+    <ellipse cx="100" cy="190" rx="9" ry="4" transform="rotate(-30 100 190)" fill="#6A9A7A"/>
+    <ellipse cx="143" cy="135" rx="11" ry="4.5" transform="rotate(-18 143 135)" fill="#5A8A6A"/>
+    <ellipse cx="161" cy="128" rx="10" ry="4" transform="rotate(-12 161 128)" fill="#4A7A5A"/>
+    <ellipse cx="178" cy="123" rx="9" ry="3.5" transform="rotate(-8 178 123)" fill="#6A9A7A"/>
+    <ellipse cx="168" cy="88" rx="10" ry="4" transform="rotate(-15 168 88)" fill="#5A8A6A"/>
+    <ellipse cx="185" cy="81" rx="9" ry="3.5" transform="rotate(-10 185 81)" fill="#4A7A5A"/>
+    <ellipse cx="48" cy="255" rx="13" ry="5.5" transform="rotate(-40 48 255)" fill="#4A7A5A"/>
+    <ellipse cx="68" cy="232" rx="12" ry="5" transform="rotate(-35 68 232)" fill="#5A8A6A"/>
+    <ellipse cx="100" cy="195" rx="11" ry="4.5" transform="rotate(-28 100 195)" fill="#6A9A7A"/>
+    <ellipse cx="130" cy="152" rx="10" ry="4" transform="rotate(-22 130 152)" fill="#4A7A5A"/>
+    <ellipse cx="158" cy="112" rx="9" ry="3.5" transform="rotate(-16 158 112)" fill="#5A8A6A"/>
+    <ellipse cx="178" cy="78" rx="8" ry="3" transform="rotate(-10 178 78)" fill="#6A9A7A"/>
+    <circle cx="160" cy="60" r="3.5" fill="#7DB88A"/>
+    <circle cx="170" cy="52" r="2.5" fill="#5A8A6A"/>
+    <circle cx="152" cy="55" r="2" fill="#7DB88A"/>
+  </svg>
+
+  <svg class="ag-branch bl" width="320" height="320" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M10 310 Q40 240 80 180 Q120 120 160 60 Q180 30 200 10" stroke="#3D6B52" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M55 220 Q80 200 110 185 Q130 175 155 170" stroke="#3D6B52" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <path d="M90 165 Q110 148 135 138 Q155 130 178 125" stroke="#3D6B52" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="118" cy="182" rx="12" ry="5" transform="rotate(-20 118 182)" fill="#4A7A5A"/>
+    <ellipse cx="136" cy="175" rx="11" ry="4.5" transform="rotate(-15 136 175)" fill="#5A8A6A"/>
+    <ellipse cx="155" cy="169" rx="10" ry="4" transform="rotate(-10 155 169)" fill="#4A7A5A"/>
+    <ellipse cx="143" cy="135" rx="11" ry="4.5" transform="rotate(-18 143 135)" fill="#5A8A6A"/>
+    <ellipse cx="161" cy="128" rx="10" ry="4" transform="rotate(-12 161 128)" fill="#4A7A5A"/>
+    <ellipse cx="48" cy="255" rx="13" ry="5.5" transform="rotate(-40 48 255)" fill="#4A7A5A"/>
+    <ellipse cx="68" cy="232" rx="12" ry="5" transform="rotate(-35 68 232)" fill="#5A8A6A"/>
+    <ellipse cx="100" cy="195" rx="11" ry="4.5" transform="rotate(-28 100 195)" fill="#6A9A7A"/>
+    <ellipse cx="130" cy="152" rx="10" ry="4" transform="rotate(-22 130 152)" fill="#4A7A5A"/>
+    <circle cx="160" cy="60" r="3.5" fill="#7DB88A"/>
+  </svg>
+
+  <svg class="ag-branch br" width="320" height="320" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M10 310 Q40 240 80 180 Q120 120 160 60 Q180 30 200 10" stroke="#3D6B52" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M55 220 Q80 200 110 185 Q130 175 155 170" stroke="#3D6B52" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <path d="M90 165 Q110 148 135 138 Q155 130 178 125" stroke="#3D6B52" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="118" cy="182" rx="12" ry="5" transform="rotate(-20 118 182)" fill="#4A7A5A"/>
+    <ellipse cx="136" cy="175" rx="11" ry="4.5" transform="rotate(-15 136 175)" fill="#5A8A6A"/>
+    <ellipse cx="155" cy="169" rx="10" ry="4" transform="rotate(-10 155 169)" fill="#4A7A5A"/>
+    <ellipse cx="143" cy="135" rx="11" ry="4.5" transform="rotate(-18 143 135)" fill="#5A8A6A"/>
+    <ellipse cx="161" cy="128" rx="10" ry="4" transform="rotate(-12 161 128)" fill="#4A7A5A"/>
+    <ellipse cx="48" cy="255" rx="13" ry="5.5" transform="rotate(-40 48 255)" fill="#4A7A5A"/>
+    <ellipse cx="68" cy="232" rx="12" ry="5" transform="rotate(-35 68 232)" fill="#5A8A6A"/>
+    <ellipse cx="100" cy="195" rx="11" ry="4.5" transform="rotate(-28 100 195)" fill="#6A9A7A"/>
+    <ellipse cx="130" cy="152" rx="10" ry="4" transform="rotate(-22 130 152)" fill="#4A7A5A"/>
+    <circle cx="160" cy="60" r="3.5" fill="#7DB88A"/>
+  </svg>
+
+  <div class="ag-logo"><span class="logo-sage">Sage</span><span class="logo-bio">BioLabs</span></div>
+  <div class="ag-tagline">Research Grade Peptides</div>
+  <div class="ag-divider"></div>
   <div class="ag-box">
     <h2>Before You Enter</h2>
-    <p>CVPeptides sells research-grade peptides exclusively for laboratory and scientific research purposes. These compounds are not intended for human consumption.</p>
+    <p>SageBioLabs sells research-grade peptides exclusively for laboratory and scientific research purposes. These compounds are not intended for human consumption.</p>
     <div class="ag-warning">
       ⚠️ All products sold on this site are for <strong>research use only</strong> and are <strong>NOT intended for human consumption, medical use, or veterinary use</strong>.
     </div>
@@ -2572,7 +2874,7 @@
       <label for="research-check">I acknowledge that these products are for research purposes only and not for human consumption. I agree to comply with all applicable laws and regulations.</label>
     </div>
     <br>
-    <button class="btn-gold" onclick="enterSite()">Enter Site</button>
+    <button class="btn-sage-enter" onclick="enterSite()">Enter Site</button>
   </div>
 </div>
 
@@ -2627,7 +2929,7 @@
 
 <!-- NAV -->
 <nav id="mainNav">
-  <div class="nav-logo" onclick="showPage('home')">CV<span>Peptides</span></div>
+  <div class="nav-logo" onclick="showPage('home')"><span class="logo-sage">Sage</span><span class="logo-bio">BioLabs</span></div>
   <ul class="nav-links">
     <li><a onclick="showPage('home')" class="active" id="nav-home">Home</a></li>
     <li><a onclick="showPage('shop')" id="nav-shop">Shop</a></li>
@@ -2648,12 +2950,74 @@
 <div class="page active" id="page-home">
 
   <section class="hero">
+    <svg class="hero-branch tl" width="320" height="320" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10 310 Q40 240 80 180 Q120 120 160 60 Q180 30 200 10" stroke="#3D6B52" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M55 220 Q80 200 110 185 Q130 175 155 170" stroke="#3D6B52" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      <path d="M90 165 Q110 148 135 138 Q155 130 178 125" stroke="#3D6B52" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <path d="M125 115 Q142 100 162 90 Q178 82 198 78" stroke="#3D6B52" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+      <ellipse cx="118" cy="182" rx="12" ry="5" transform="rotate(-20 118 182)" fill="#4A7A5A"/>
+      <ellipse cx="136" cy="175" rx="11" ry="4.5" transform="rotate(-15 136 175)" fill="#5A8A6A"/>
+      <ellipse cx="155" cy="169" rx="10" ry="4" transform="rotate(-10 155 169)" fill="#4A7A5A"/>
+      <ellipse cx="100" cy="190" rx="9" ry="4" transform="rotate(-30 100 190)" fill="#6A9A7A"/>
+      <ellipse cx="143" cy="135" rx="11" ry="4.5" transform="rotate(-18 143 135)" fill="#5A8A6A"/>
+      <ellipse cx="161" cy="128" rx="10" ry="4" transform="rotate(-12 161 128)" fill="#4A7A5A"/>
+      <ellipse cx="178" cy="123" rx="9" ry="3.5" transform="rotate(-8 178 123)" fill="#6A9A7A"/>
+      <ellipse cx="168" cy="88" rx="10" ry="4" transform="rotate(-15 168 88)" fill="#5A8A6A"/>
+      <ellipse cx="185" cy="81" rx="9" ry="3.5" transform="rotate(-10 185 81)" fill="#4A7A5A"/>
+      <ellipse cx="48" cy="255" rx="13" ry="5.5" transform="rotate(-40 48 255)" fill="#4A7A5A"/>
+      <ellipse cx="68" cy="232" rx="12" ry="5" transform="rotate(-35 68 232)" fill="#5A8A6A"/>
+      <ellipse cx="100" cy="195" rx="11" ry="4.5" transform="rotate(-28 100 195)" fill="#6A9A7A"/>
+      <ellipse cx="130" cy="152" rx="10" ry="4" transform="rotate(-22 130 152)" fill="#4A7A5A"/>
+      <ellipse cx="158" cy="112" rx="9" ry="3.5" transform="rotate(-16 158 112)" fill="#5A8A6A"/>
+      <ellipse cx="178" cy="78" rx="8" ry="3" transform="rotate(-10 178 78)" fill="#6A9A7A"/>
+      <circle cx="160" cy="60" r="3.5" fill="#7DB88A"/>
+      <circle cx="170" cy="52" r="2.5" fill="#5A8A6A"/>
+      <circle cx="152" cy="55" r="2" fill="#7DB88A"/>
+    </svg>
+    <svg class="hero-branch tr" width="320" height="320" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10 310 Q40 240 80 180 Q120 120 160 60 Q180 30 200 10" stroke="#3D6B52" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M55 220 Q80 200 110 185 Q130 175 155 170" stroke="#3D6B52" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      <path d="M90 165 Q110 148 135 138 Q155 130 178 125" stroke="#3D6B52" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <path d="M125 115 Q142 100 162 90 Q178 82 198 78" stroke="#3D6B52" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+      <ellipse cx="118" cy="182" rx="12" ry="5" transform="rotate(-20 118 182)" fill="#4A7A5A"/>
+      <ellipse cx="136" cy="175" rx="11" ry="4.5" transform="rotate(-15 136 175)" fill="#5A8A6A"/>
+      <ellipse cx="155" cy="169" rx="10" ry="4" transform="rotate(-10 155 169)" fill="#4A7A5A"/>
+      <ellipse cx="143" cy="135" rx="11" ry="4.5" transform="rotate(-18 143 135)" fill="#5A8A6A"/>
+      <ellipse cx="161" cy="128" rx="10" ry="4" transform="rotate(-12 161 128)" fill="#4A7A5A"/>
+      <ellipse cx="48" cy="255" rx="13" ry="5.5" transform="rotate(-40 48 255)" fill="#4A7A5A"/>
+      <ellipse cx="68" cy="232" rx="12" ry="5" transform="rotate(-35 68 232)" fill="#5A8A6A"/>
+      <ellipse cx="130" cy="152" rx="10" ry="4" transform="rotate(-22 130 152)" fill="#4A7A5A"/>
+      <circle cx="160" cy="60" r="3.5" fill="#7DB88A"/>
+      <circle cx="170" cy="52" r="2.5" fill="#5A8A6A"/>
+    </svg>
+    <svg class="hero-branch bl" width="320" height="320" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10 310 Q40 240 80 180 Q120 120 160 60 Q180 30 200 10" stroke="#3D6B52" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M55 220 Q80 200 110 185 Q130 175 155 170" stroke="#3D6B52" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      <path d="M90 165 Q110 148 135 138 Q155 130 178 125" stroke="#3D6B52" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="118" cy="182" rx="12" ry="5" transform="rotate(-20 118 182)" fill="#4A7A5A"/>
+      <ellipse cx="136" cy="175" rx="11" ry="4.5" transform="rotate(-15 136 175)" fill="#5A8A6A"/>
+      <ellipse cx="48" cy="255" rx="13" ry="5.5" transform="rotate(-40 48 255)" fill="#4A7A5A"/>
+      <ellipse cx="68" cy="232" rx="12" ry="5" transform="rotate(-35 68 232)" fill="#5A8A6A"/>
+      <ellipse cx="100" cy="195" rx="11" ry="4.5" transform="rotate(-28 100 195)" fill="#6A9A7A"/>
+      <circle cx="160" cy="60" r="3.5" fill="#7DB88A"/>
+    </svg>
+    <svg class="hero-branch br" width="320" height="320" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10 310 Q40 240 80 180 Q120 120 160 60 Q180 30 200 10" stroke="#3D6B52" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M55 220 Q80 200 110 185 Q130 175 155 170" stroke="#3D6B52" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      <path d="M90 165 Q110 148 135 138 Q155 130 178 125" stroke="#3D6B52" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="118" cy="182" rx="12" ry="5" transform="rotate(-20 118 182)" fill="#4A7A5A"/>
+      <ellipse cx="136" cy="175" rx="11" ry="4.5" transform="rotate(-15 136 175)" fill="#5A8A6A"/>
+      <ellipse cx="143" cy="135" rx="11" ry="4.5" transform="rotate(-18 143 135)" fill="#5A8A6A"/>
+      <ellipse cx="48" cy="255" rx="13" ry="5.5" transform="rotate(-40 48 255)" fill="#4A7A5A"/>
+      <ellipse cx="68" cy="232" rx="12" ry="5" transform="rotate(-35 68 232)" fill="#5A8A6A"/>
+      <circle cx="160" cy="60" r="3.5" fill="#7DB88A"/>
+    </svg>
     <div class="hero-bg"></div>
     <div class="hero-grid"></div>
     <div class="hero-content">
       <div class="hero-badge">Research Grade · Third-Party Tested</div>
       <h1>Where <em>Curiosity</em><br>Meets the<br>Compound</h1>
-      <p>CVPeptides is your source for third-party verified research peptides — transparent, tested, and shipped fast. Explore compounds studied for recovery, metabolism, longevity, and more.</p>
+      <p>SageBioLabs is your source for third-party verified research peptides — transparent, tested, and shipped fast. Explore compounds studied for recovery, metabolism, longevity, and more.</p>
       <div class="hero-ctas">
         <button class="btn-gold" onclick="showPage('shop')">Browse Products</button>
         <button class="btn-outline" onclick="showPage('lab')">View Lab Results</button>
@@ -2790,11 +3154,11 @@
     </div>
   </section>
 
-  <section style="background: var(--charcoal); color: var(--warm-white);">
+  <section style="background: linear-gradient(160deg, #2A3D2A, #1A2E1A); color: var(--warm-white);">
     <div style="max-width:600px;">
-      <div class="section-label" style="color:var(--gold);">Why CVPeptides</div>
+      <div class="section-label" style="color:var(--gold);">Why SageBioLabs</div>
       <div class="section-title" style="color:var(--warm-white);">A new standard for<br><em>research compounds</em></div>
-      <p style="color:rgba(255,255,255,0.6);line-height:1.9;font-size:0.95rem;">We built CVPeptides because the research space deserved better. Full transparency, real lab results, and compounds you can trust — not just claims on a label. Every batch is third-party verified before it ever ships.</p>
+      <p style="color:rgba(255,255,255,0.6);line-height:1.9;font-size:0.95rem;">We built SageBioLabs because the research space deserved better. Full transparency, real lab results, and compounds you can trust — not just claims on a label. Every batch is third-party verified before it ever ships.</p>
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2rem;margin-top:3rem;">
       <div>
@@ -2812,10 +3176,36 @@
     </div>
   </section>
 
+  
+  <!-- Botanical section divider -->
+  <div style="width:100%;overflow:hidden;line-height:0;background:var(--cream);text-align:center;padding:2rem 0 0;">
+    <svg width="600" height="60" viewBox="0 0 600 60" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:0.18;max-width:100%;">
+      <path d="M0 30 Q150 10 300 30 Q450 50 600 30" stroke="#3D6B52" stroke-width="1.5" fill="none"/>
+      <path d="M50 30 Q100 18 150 30" stroke="#3D6B52" stroke-width="1" fill="none"/>
+      <path d="M450 30 Q500 42 550 30" stroke="#3D6B52" stroke-width="1" fill="none"/>
+      <!-- Left cluster -->
+      <ellipse cx="80" cy="24" rx="10" ry="4" transform="rotate(-20 80 24)" fill="#4A7A5A"/>
+      <ellipse cx="100" cy="20" rx="9" ry="3.5" transform="rotate(-15 100 20)" fill="#5A8A6A"/>
+      <ellipse cx="120" cy="22" rx="8" ry="3" transform="rotate(-10 120 22)" fill="#4A7A5A"/>
+      <circle cx="65" cy="26" r="2.5" fill="#7DB88A"/>
+      <circle cx="140" cy="21" r="2" fill="#7DB88A"/>
+      <!-- Center sprig -->
+      <path d="M280 30 Q290 20 300 15 Q310 20 320 30" stroke="#3D6B52" stroke-width="1.2" fill="none"/>
+      <ellipse cx="293" cy="22" rx="8" ry="3" transform="rotate(-25 293 22)" fill="#5A8A6A"/>
+      <ellipse cx="307" cy="22" rx="8" ry="3" transform="rotate(25 307 22)" fill="#5A8A6A"/>
+      <circle cx="300" cy="15" r="3" fill="#7DB88A"/>
+      <!-- Right cluster -->
+      <ellipse cx="480" cy="36" rx="10" ry="4" transform="rotate(20 480 36)" fill="#4A7A5A"/>
+      <ellipse cx="500" cy="40" rx="9" ry="3.5" transform="rotate(15 500 40)" fill="#5A8A6A"/>
+      <ellipse cx="520" cy="38" rx="8" ry="3" transform="rotate(10 520 38)" fill="#4A7A5A"/>
+      <circle cx="465" cy="34" r="2.5" fill="#7DB88A"/>
+      <circle cx="535" cy="39" r="2" fill="#7DB88A"/>
+    </svg>
+  </div>
   <footer>
     <div class="footer-grid">
       <div>
-        <div class="footer-logo">CV<span>Peptides</span></div>
+        <div class="footer-logo"><span class="logo-sage">Sage</span><span class="logo-bio">BioLabs</span></div>
         <div class="footer-tagline">Research-grade peptides for scientists, biohackers, and researchers who demand purity and transparency.</div>
       </div>
       <div class="footer-col">
@@ -2842,8 +3232,8 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <div class="footer-disclaimer">All products sold by CVPeptides are strictly for research use only. Not intended for human consumption, medical, or veterinary use. By purchasing, you confirm you are 18+ and will use products only for lawful research purposes. These statements have not been evaluated by the FDA.</div>
-      <div class="footer-copy">© 2026 CVPeptides</div>
+      <div class="footer-disclaimer">All products sold by SageBioLabs are strictly for research use only. Not intended for human consumption, medical, or veterinary use. By purchasing, you confirm you are 18+ and will use products only for lawful research purposes. These statements have not been evaluated by the FDA.</div>
+      <div class="footer-copy">© 2026 SageBioLabs</div>
     </div>
   </footer>
 </div>
@@ -2877,7 +3267,7 @@
   <footer>
     <div class="footer-grid">
       <div>
-        <div class="footer-logo">CV<span>Peptides</span></div>
+        <div class="footer-logo"><span class="logo-sage">Sage</span><span class="logo-bio">BioLabs</span></div>
         <div class="footer-tagline">Research-grade peptides for scientists, biohackers, and researchers who demand purity and transparency.</div>
       </div>
       <div class="footer-col">
@@ -2895,7 +3285,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <div class="footer-disclaimer">All products are for research use only. Not for human consumption. © 2026 CVPeptides</div>
+      <div class="footer-disclaimer">All products are for research use only. Not for human consumption. © 2026 SageBioLabs</div>
     </div>
   </footer>
 </div>
@@ -2917,7 +3307,7 @@
 
   <footer>
     <div class="footer-bottom" style="border:none;padding:2rem 4rem;">
-      <div class="footer-disclaimer">© 2026 CVPeptides — All products for research use only.</div>
+      <div class="footer-disclaimer">© 2026 SageBioLabs — All products for research use only.</div>
     </div>
   </footer>
 </div>
@@ -2925,8 +3315,8 @@
 <!-- ==================== ABOUT PAGE ==================== -->
 <div class="page" id="page-about">
   <div class="about-hero">
-    <h1>We built CVPeptides<br>because research deserved<br><em>better.</em></h1>
-    <p>Founded by researchers frustrated with opaque sourcing and inconsistent quality, CVPeptides exists to bring pharmaceutical-grade standards to the research compound space.</p>
+    <h1>We built SageBioLabs<br>because research deserved<br><em>better.</em></h1>
+    <p>Founded by researchers frustrated with opaque sourcing and inconsistent quality, SageBioLabs exists to bring pharmaceutical-grade standards to the research compound space.</p>
   </div>
 
   <div class="about-values">
@@ -2960,13 +3350,13 @@
     <div class="section-label">Compliance</div>
     <div class="section-title">Sold for <em>Research</em> Only</div>
     <div style="background:rgba(192,57,43,0.05);border:1px solid rgba(192,57,43,0.15);border-radius:16px;padding:2.5rem;max-width:700px;margin-top:2rem;">
-      <p style="font-size:0.88rem;color:var(--mid-gray);line-height:1.9;">CVPeptides operates as a research chemical supplier only. We are not a compounding pharmacy or outsourcing facility as defined under 503A or 503B of the Federal Food, Drug, and Cosmetic Act. All products are intended exclusively for in-vitro and pre-clinical research. Purchasers confirm they possess the appropriate facilities, expertise, and legal authority to handle these compounds safely and legally.</p>
+      <p style="font-size:0.88rem;color:var(--mid-gray);line-height:1.9;">SageBioLabs operates as a research chemical supplier only. We are not a compounding pharmacy or outsourcing facility as defined under 503A or 503B of the Federal Food, Drug, and Cosmetic Act. All products are intended exclusively for in-vitro and pre-clinical research. Purchasers confirm they possess the appropriate facilities, expertise, and legal authority to handle these compounds safely and legally.</p>
     </div>
   </section>
 
   <footer>
     <div class="footer-bottom" style="border:none;padding:2rem 4rem;">
-      <div class="footer-disclaimer">© 2026 CVPeptides — All products for research use only. Not for human consumption.</div>
+      <div class="footer-disclaimer">© 2026 SageBioLabs — All products for research use only. Not for human consumption.</div>
     </div>
   </footer>
 </div>
@@ -2982,7 +3372,7 @@
 
   <footer>
     <div class="footer-bottom" style="border:none;padding:2rem 4rem;">
-      <div class="footer-disclaimer">© 2026 CVPeptides — All products for research use only.</div>
+      <div class="footer-disclaimer">© 2026 SageBioLabs — All products for research use only.</div>
     </div>
   </footer>
 </div>
@@ -2994,10 +3384,10 @@
   <div id="authView">
     <div class="auth-container">
       <div class="auth-box">
-        <div class="auth-logo">CV<span>Peptides</span></div>
+        <div class="auth-logo"><span class="logo-sage">Sage</span><span class="logo-bio">BioLabs</span></div>
         <div class="auth-subtitle">Research compound access requires account verification</div>
 
-        <div id="accountNote" style="display:none;background:rgba(201,169,110,0.1);border:1px solid rgba(201,169,110,0.3);border-radius:10px;padding:0.9rem 1.1rem;font-size:0.82rem;color:var(--gold-dark);margin-bottom:1.5rem;text-align:left;">
+        <div id="accountNote" style="display:none;background:rgba(90,138,106,0.1);border:1px solid rgba(90,138,106,0.3);border-radius:10px;padding:0.9rem 1.1rem;font-size:0.82rem;color:var(--gold-dark);margin-bottom:1.5rem;text-align:left;">
           📋 Please create an account or sign in to continue to checkout.
         </div>
 
@@ -3274,7 +3664,7 @@
               <div class="payment-name">Credit / Debit Card</div>
               <div class="payment-note">Visa, Mastercard, Amex, Discover</div>
             </div>
-            <span class="payment-badge badge-fee">+15% fee</span>
+
           </label>
         </div>
 
@@ -3296,7 +3686,7 @@
         </div>
 
         <div id="cryptoFields" style="margin-top:1.5rem;display:none;">
-          <div style="background:rgba(201,169,110,0.08);border:1px solid rgba(201,169,110,0.2);border-radius:12px;padding:1.5rem;">
+          <div style="background:rgba(201,169,110,0.08);border:1px solid rgba(90,138,106,0.2);border-radius:12px;padding:1.5rem;">
             <p style="font-size:0.85rem;color:var(--mid-gray);margin-bottom:1rem;">After placing your order, you'll receive wallet addresses for payment. Your order will be confirmed once payment is verified on-chain (typically within 10–30 minutes).</p>
             <div style="font-size:0.8rem;color:var(--gold-dark);font-weight:500;">BTC: bc1q...xxxxxx &nbsp;|&nbsp; ETH: 0x...xxxxxx</div>
           </div>
@@ -3333,10 +3723,10 @@
         <div class="summary-line"><span>Subtotal</span><span id="summarySubtotal">$0.00</span></div>
         <div class="summary-line"><span>Shipping</span><span id="summaryShipping">—</span></div>
         <div class="summary-line" id="discountLine" style="color:var(--deep-green);display:none;"><span>Crypto Discount (5%)</span><span id="discountAmt">—</span></div>
-        <div class="summary-line" id="feeLine" style="color:var(--red-warn);display:none;"><span>Processing Fee (15%)</span><span id="feeAmt">—</span></div>
+
         <div class="summary-total"><span>Total</span><span id="summaryTotal">$0.00</span></div>
         <div class="checkout-disclaimer">
-          ⚠️ All products sold by CVPeptides are for research use only. Not for human consumption. Not evaluated by the FDA.
+          ⚠️ All products sold by SageBioLabs are for research use only. Not for human consumption. Not evaluated by the FDA.
         </div>
       </div>
     </div>
@@ -3422,229 +3812,80 @@
 <script>
 // ===== DATA =====
 const products = [
-  // HEALING
-  { id:1, name:'BPC-157', category:'healing', categoryLabel:'Healing & Recovery', inStock:true,
-    variants:[{mg:'5mg',price:39},{mg:'10mg',price:64}],
-    icon:'🔬', badge:'Best Seller',
-    desc:'A synthetic peptide derived from gastric juice proteins, studied extensively for tissue repair, gut healing, and anti-inflammatory properties. Lyophilized powder.',
+  // WEIGHT & METABOLISM
+  { id:1, name:'Tirzepatide', category:'weight', categoryLabel:'Weight & Metabolism', inStock:true,
+    variants:[{mg:'10mg · 30 vials',price:77}],
+    icon:'⚖️', badge:'Best Seller',
+    desc:'Dual GLP-1/GIP receptor agonist studied for metabolic regulation and weight management research. 30-vial kit, lyophilized powder.',
+    uses:['GLP-1 Research','GIP Pathway','Metabolic Studies','Weight Regulation'],
+    purity:'99.5% HPLC Verified', coaUrl:'#coa-tirzepatide',
+    specs:{formula:'C225H348N48O68', mw:'4813.5 g/mol', form:'Lyophilized Powder'} },
+
+  { id:2, name:'Retatrutide', category:'weight', categoryLabel:'Weight & Metabolism', inStock:true,
+    variants:[{mg:'10mg · 30 vials',price:92}],
+    icon:'🔬', badge:'New',
+    desc:'Triple-agonist GLP-1/GIP/glucagon receptor compound studied for metabolic and weight regulation research. 30-vial kit, lyophilized powder.',
+    uses:['Triple Agonist Research','Metabolic Studies','GLP Pathway','Weight Regulation'],
+    purity:'99.9% HPLC Verified', coaUrl:'#coa-retatrutide',
+    specs:{formula:'C316H481F3N94O101', mw:'6758.22 g/mol', form:'Lyophilized Powder'} },
+
+  // HEALING & RECOVERY
+  { id:3, name:'BPC-157', category:'healing', categoryLabel:'Healing & Recovery', inStock:true,
+    variants:[{mg:'10mg · 30 vials',price:56}],
+    icon:'💪', badge:'Best Seller',
+    desc:'Synthetic peptide derived from gastric juice proteins, studied extensively for tissue repair, gut healing, and anti-inflammatory properties. 30-vial kit, lyophilized powder.',
     uses:['Tissue Repair','Gut Healing','Tendon Recovery','Anti-Inflammatory','Neuroprotection'],
     purity:'99.1% HPLC Verified', coaUrl:'#coa-bpc157',
     specs:{formula:'C62H98N16O22S', mw:'1419.56 g/mol', form:'Lyophilized Powder'} },
 
-  { id:2, name:'TB-500', category:'healing', categoryLabel:'Healing & Recovery', inStock:true,
-    variants:[{mg:'5mg',price:35},{mg:'10mg',price:62}],
-    icon:'💊', badge:null,
-    desc:'Thymosin Beta-4 fragment studied for wound healing, tissue regeneration, and systemic anti-inflammatory effects. Lyophilized powder.',
+  { id:4, name:'TB-500', category:'healing', categoryLabel:'Healing & Recovery', inStock:true,
+    variants:[{mg:'10mg · 30 vials',price:87}],
+    icon:'🧬', badge:null,
+    desc:'Thymosin Beta-4 fragment studied for wound healing, tissue regeneration, and systemic anti-inflammatory effects. 30-vial kit, lyophilized powder.',
     uses:['Wound Healing','Tissue Regeneration','Muscle Recovery','Anti-Inflammatory'],
     purity:'98.8% HPLC Verified', coaUrl:'#coa-tb500',
     specs:{formula:'C212H350N56O78S', mw:'4963.44 g/mol', form:'Lyophilized Powder'} },
 
-  { id:3, name:'WOLVERINE Stack', category:'healing', categoryLabel:'Healing & Recovery', inStock:true,
-    variants:[{mg:'10mg (5+5)',price:63}],
-    icon:'⚡', badge:'Stack',
-    desc:'BPC-157 + TB-500 blend providing complementary healing mechanisms. Single vial containing both compounds for comprehensive recovery research.',
-    uses:['Comprehensive Healing','Tissue Repair','Recovery Research'],
-    purity:'99%+ both components verified', coaUrl:'#coa-wolverine',
-    specs:{formula:'Blend', mw:'Combined', form:'Lyophilized Powder'} },
-
-  { id:4, name:'GLOW Stack', category:'healing', categoryLabel:'Healing & Recovery', inStock:true,
-    variants:[{mg:'70mg blend',price:102}],
+  { id:5, name:'GLOW50', category:'antiaging', categoryLabel:'Skin & Anti-Aging', inStock:true,
+    variants:[{mg:'20 vials',price:92}],
     icon:'✨', badge:'Stack',
-    desc:'GHK-Cu + BPC-157 + TB-500 triple compound blend combining copper peptide skin benefits with tissue healing peptides for multi-mechanism research.',
+    desc:'GHK-Cu + BPC-157 + TB-500 triple compound blend combining copper peptide skin benefits with tissue healing peptides. 20-vial kit, lyophilized powder.',
     uses:['Skin Research','Tissue Healing','Collagen Studies','Anti-Aging'],
-    purity:'99%+ across all components', coaUrl:'#coa-glow',
+    purity:'99%+ across all components', coaUrl:'#coa-glow50',
     specs:{formula:'Blend', mw:'Combined', form:'Lyophilized Powder'} },
-
-  { id:5, name:'KLOW Stack', category:'healing', categoryLabel:'Healing & Recovery', inStock:false,
-    variants:[{mg:'80mg blend',price:110}],
-    icon:'🌿', badge:'Stack',
-    desc:'KPV + GHK-Cu + BPC-157 + TB-500 quad blend adding anti-inflammatory KPV to the GLOW formula for enhanced gut and tissue research.',
-    uses:['Anti-Inflammatory','Gut Research','Tissue Healing','Skin Research'],
-    purity:'99%+ across all components', coaUrl:'#coa-klow',
-    specs:{formula:'Blend', mw:'Combined', form:'Lyophilized Powder'} },
-
-  // WEIGHT
-  { id:5, name:'GLP-3 RT', category:'weight', categoryLabel:'Weight & Metabolism', inStock:true,
-    variants:[{mg:'5mg',price:85},{mg:'10mg',price:145},{mg:'20mg',price:240},{mg:'30mg',price:320}],
-    icon:'⚖️', badge:'Sale',
-    desc:'Triple-agonist GLP-1/GIP/glucagon receptor compound studied for metabolic and weight regulation research. Lyophilized powder.',
-    uses:['Metabolic Research','Gut Hormone Signaling','Weight Regulation','GLP Pathway Studies'],
-    purity:'99.9% HPLC Verified', coaUrl:'#coa-glp3',
-    specs:{formula:'C316H481F3N94O101', mw:'6758.22 g/mol', form:'Lyophilized Powder'} },
-
-  { id:6, name:'Cagrilintide', category:'weight', categoryLabel:'Weight & Metabolism', inStock:true,
-    variants:[{mg:'10mg',price:100}],
-    icon:'🧬', badge:null,
-    desc:'Long-acting amylin analog under clinical investigation for appetite suppression and metabolic regulation. Lyophilized powder.',
-    uses:['Appetite Regulation','Amylin Pathway','Metabolic Studies','Weight Research'],
-    purity:'99.2% HPLC Verified', coaUrl:'#coa-cagrilintide',
-    specs:{formula:'C174H276N50O55', mw:'3866.4 g/mol', form:'Lyophilized Powder'} },
-
-  { id:7, name:'AOD-9604', category:'weight', categoryLabel:'Weight & Metabolism', inStock:true,
-    variants:[{mg:'5mg',price:45}],
-    icon:'🔥', badge:null,
-    desc:'C-terminal fragment of human growth hormone studied specifically for fat metabolism research without anabolic effects.',
-    uses:['Fat Metabolism','Lipid Research','Metabolic Studies'],
-    purity:'98.5% HPLC Verified', coaUrl:'#coa-aod9604',
-    specs:{formula:'C78H123N23O23S2', mw:'1815.1 g/mol', form:'Lyophilized Powder'} },
-
-  { id:8, name:'GLP1-SM', category:'weight', categoryLabel:'Weight & Metabolism', inStock:true,
-    variants:[{mg:'10mg',price:55}],
-    icon:'💉', badge:null,
-    desc:'GLP-1 receptor agonist analog studied for appetite regulation and blood sugar signaling research.',
-    uses:['GLP-1 Research','Appetite Studies','Blood Sugar Regulation'],
-    purity:'98.7% HPLC Verified', coaUrl:'#coa-glp1sm',
-    specs:{formula:'Analog', mw:'~3800 g/mol', form:'Lyophilized Powder'} },
-
-  { id:9, name:'GLP2-TZ', category:'weight', categoryLabel:'Weight & Metabolism', inStock:false,
-    variants:[{mg:'10mg',price:75}],
-    icon:'🫁', badge:null,
-    desc:'GLP-2 analog studied for intestinal health, gut lining integrity, and nutrient absorption research.',
-    uses:['Gut Health Research','Intestinal Studies','GLP-2 Pathway'],
-    purity:'98.6% HPLC Verified', coaUrl:'#coa-glp2tz',
-    specs:{formula:'Analog', mw:'~3900 g/mol', form:'Lyophilized Powder'} },
 
   // GROWTH HORMONE
-  { id:10, name:'CJC-1295 (No DAC)', category:'gh', categoryLabel:'Growth Hormone', inStock:true,
-    variants:[{mg:'5mg',price:45}],
+  { id:6, name:'Tesamorelin', category:'gh', categoryLabel:'Growth Hormone', inStock:true,
+    variants:[{mg:'10mg · 30 vials',price:92}],
     icon:'📈', badge:null,
-    desc:'Short-acting GHRH analog that stimulates growth hormone release. Used in pulsatile GH research protocols.',
-    uses:['GH Stimulation','Body Composition','GH Deficiency Research'],
+    desc:'Synthetic GHRH analog studied for visceral fat reduction and growth hormone stimulation. 30-vial kit, lyophilized powder.',
+    uses:['GH Stimulation','Visceral Fat Research','GHRH Studies','Body Composition'],
+    purity:'99.2% HPLC Verified', coaUrl:'#coa-tesamorelin',
+    specs:{formula:'C221H366N68O67S', mw:'5135.8 g/mol', form:'Lyophilized Powder'} },
+
+  { id:7, name:'CJC-1295 (No DAC)', category:'gh', categoryLabel:'Growth Hormone', inStock:true,
+    variants:[{mg:'5mg · 10 vials',price:66}],
+    icon:'🌱', badge:null,
+    desc:'Short-acting GHRH analog that stimulates growth hormone release. Used in pulsatile GH research protocols. 10-vial kit, lyophilized powder.',
+    uses:['GH Stimulation','Body Composition','Pulsatile GH Research'],
     purity:'99.0% HPLC Verified', coaUrl:'#coa-cjcnodac',
     specs:{formula:'C152H252N44O42', mw:'3367.9 g/mol', form:'Lyophilized Powder'} },
 
-  { id:11, name:'CJC-1295 (With DAC)', category:'gh', categoryLabel:'Growth Hormone', inStock:true,
-    variants:[{mg:'5mg',price:66}],
-    icon:'📊', badge:null,
-    desc:'Extended-release GHRH analog with Drug Affinity Complex. Studied for once-weekly GH stimulation protocols.',
-    uses:['Extended GH Stimulation','Long-Acting GHRH Research'],
-    purity:'98.7% HPLC Verified', coaUrl:'#coa-cjcdac',
-    specs:{formula:'C165H269N47O46', mw:'3647.2 g/mol', form:'Lyophilized Powder'} },
-
-  { id:12, name:'Ipamorelin', category:'gh', categoryLabel:'Growth Hormone', inStock:true,
-    variants:[{mg:'5mg',price:50},{mg:'10mg',price:75}],
-    icon:'🌱', badge:null,
-    desc:'Selective GH secretagogue studied for clean GH pulse stimulation with minimal cortisol or prolactin effects.',
-    uses:['GH Pulse Stimulation','Selective Secretagogue Research'],
+  { id:8, name:'Ipamorelin', category:'gh', categoryLabel:'Growth Hormone', inStock:true,
+    variants:[{mg:'10mg · 10 vials',price:66}],
+    icon:'🔭', badge:null,
+    desc:'Selective GH secretagogue studied for clean GH pulse stimulation with minimal cortisol or prolactin effects. 10-vial kit, lyophilized powder.',
+    uses:['GH Pulse Stimulation','Selective Secretagogue Research','GH Release'],
     purity:'99.3% HPLC Verified', coaUrl:'#coa-ipamorelin',
     specs:{formula:'C38H49N9O5', mw:'711.85 g/mol', form:'Lyophilized Powder'} },
-
-  { id:13, name:'CJC-1295 + Ipamorelin', category:'gh', categoryLabel:'Growth Hormone', inStock:true,
-    variants:[{mg:'5mg+5mg',price:85}],
-    icon:'⚗️', badge:'Popular',
-    desc:'Pre-blended combination studied for synergistic GH-stimulating effects via dual GHRH/GHRP mechanisms.',
-    uses:['Synergistic GH Research','Combination Peptide Studies'],
-    purity:'99%+ both components', coaUrl:'#coa-cjcipamorelin',
-    specs:{formula:'Blend', mw:'Combined', form:'Lyophilized Powder'} },
-
-  { id:14, name:'Sermorelin', category:'gh', categoryLabel:'Growth Hormone', inStock:true,
-    variants:[{mg:'5mg',price:35}],
-    icon:'🔬', badge:null,
-    desc:'GHRH analog and one of the earliest GH secretagogues studied. Research applications in GH deficiency and age-related decline.',
-    uses:['GH Stimulation','GHRH Research','Age-Related GH Studies'],
-    purity:'98.9% HPLC Verified', coaUrl:'#coa-sermorelin',
-    specs:{formula:'C149H246N44O42S', mw:'3357.9 g/mol', form:'Lyophilized Powder'} },
-
-  { id:15, name:'IGF-1 LR3', category:'gh', categoryLabel:'Growth Hormone', inStock:true,
-    variants:[{mg:'1mg',price:90}],
-    icon:'🔭', badge:null,
-    desc:'Long-acting IGF-1 analog with 3x extended half-life, studied for muscle cell growth and anabolic signaling research.',
-    uses:['IGF-1 Pathway Research','Muscle Cell Studies','Metabolic Signaling'],
-    purity:'98.9% HPLC Verified', coaUrl:'#coa-igf1lr3',
-    specs:{formula:'C400H625N111O115S9', mw:'9111.5 g/mol', form:'Lyophilized Powder'} },
-
-  // ANTI-AGING
-  { id:16, name:'GHK-Cu', category:'antiaging', categoryLabel:'Skin & Anti-Aging', inStock:true,
-    variants:[{mg:'100mg',price:35},{mg:'200mg',price:49}],
-    icon:'🌸', badge:null,
-    desc:'Copper tripeptide extensively researched for skin regeneration, wound healing, collagen/elastin production and hair follicle research.',
-    uses:['Skin Regeneration','Collagen Research','Wound Healing','Hair Growth Studies'],
-    purity:'99.4% HPLC Verified', coaUrl:'#coa-ghkcu',
-    specs:{formula:'C14H23CuN6O4', mw:'403.9 g/mol', form:'Lyophilized Powder'} },
-
-  { id:17, name:'Epithalon', category:'antiaging', categoryLabel:'Anti-Aging', inStock:true,
-    variants:[{mg:'10mg',price:35}],
-    icon:'⏳', badge:null,
-    desc:'Tetrapeptide studied for telomere-lengthening properties, melatonin regulation, and longevity-related mechanisms.',
-    uses:['Telomere Research','Longevity Studies','Melatonin Regulation'],
-    purity:'98.8% HPLC Verified', coaUrl:'#coa-epithalon',
-    specs:{formula:'C14H22N4O9', mw:'390.34 g/mol', form:'Lyophilized Powder'} },
-
-  { id:18, name:'NAD+', category:'antiaging', categoryLabel:'Anti-Aging', inStock:true,
-    variants:[{mg:'500mg',price:55}],
-    icon:'⚡', badge:null,
-    desc:'Metabolic coenzyme studied for cellular energy production, DNA repair, sirtuin activation, and aging-related pathways.',
-    uses:['Cellular Energy Research','DNA Repair Studies','Aging Research','Mitochondrial Function'],
-    purity:'99.5% HPLC Verified', coaUrl:'#coa-nad',
-    specs:{formula:'C21H27N7O14P2', mw:'663.43 g/mol', form:'Lyophilized Powder'} },
-
-  { id:19, name:'MOTS-c', category:'antiaging', categoryLabel:'Anti-Aging', inStock:true,
-    variants:[{mg:'10mg',price:52}],
-    icon:'🔋', badge:null,
-    desc:'Mitochondrial-derived peptide studied for metabolic regulation, insulin sensitivity, and exercise performance research.',
-    uses:['Mitochondrial Research','Metabolic Regulation','Insulin Sensitivity','Exercise Research'],
-    purity:'98.6% HPLC Verified', coaUrl:'#coa-motsc',
-    specs:{formula:'C101H152N28O22S2', mw:'2174.6 g/mol', form:'Lyophilized Powder'} },
-
-  // COGNITIVE
-  { id:20, name:'Semax', category:'cognitive', categoryLabel:'Cognitive & Nootropic', inStock:true,
-    variants:[{mg:'5mg',price:35}],
-    icon:'🧠', badge:null,
-    desc:'Synthetic ACTH analog studied for neuroprotection, BDNF upregulation, and cognitive enhancement research applications.',
-    uses:['Neuroprotection','Cognitive Research','BDNF Upregulation','Anxiety Studies'],
-    purity:'99.0% HPLC Verified', coaUrl:'#coa-semax',
-    specs:{formula:'C37H51N9O10S', mw:'805.92 g/mol', form:'Lyophilized Powder'} },
-
-  { id:21, name:'Selank', category:'cognitive', categoryLabel:'Cognitive & Nootropic', inStock:true,
-    variants:[{mg:'5mg',price:35}],
-    icon:'🌊', badge:null,
-    desc:'Synthetic tuftsin analog researched for anxiolytic and cognitive-enhancing effects with GABAergic mechanisms.',
-    uses:['Anxiolytic Research','Cognitive Enhancement','GABAergic Studies','Stress Response'],
-    purity:'98.7% HPLC Verified', coaUrl:'#coa-selank',
-    specs:{formula:'C33H57N11O9', mw:'751.88 g/mol', form:'Lyophilized Powder'} },
-
-  { id:22, name:'DSIP', category:'cognitive', categoryLabel:'Cognitive & Nootropic', inStock:true,
-    variants:[{mg:'5mg',price:35}],
-    icon:'🌙', badge:null,
-    desc:'Delta Sleep-Inducing Peptide studied for sleep regulation, cortisol modulation, and circadian rhythm research.',
-    uses:['Sleep Research','Cortisol Studies','Stress Response','Circadian Studies'],
-    purity:'98.5% HPLC Verified', coaUrl:'#coa-dsip',
-    specs:{formula:'C35H48N10O15', mw:'848.81 g/mol', form:'Lyophilized Powder'} },
-
-  // HORMONAL
-  { id:23, name:'HCG 5000iu', category:'hormonal', categoryLabel:'Hormonal Support', inStock:true,
-    variants:[{mg:'5000iu',price:60}],
-    icon:'🔬', badge:null,
-    desc:'Human Chorionic Gonadotropin studied for LH receptor stimulation and testosterone production research. Injectable peptide hormone.',
-    uses:['LH Receptor Research','Testosterone Production','Fertility Research','HPG Axis Studies'],
-    purity:'99.2% HPLC Verified', coaUrl:'#coa-hcg',
-    specs:{formula:'Glycoprotein', mw:'~36,700 g/mol', form:'Lyophilized Powder'} },
-
-  { id:24, name:'Kisspeptin', category:'hormonal', categoryLabel:'Hormonal Support', inStock:true,
-    variants:[{mg:'10mg',price:50}],
-    icon:'🔗', badge:null,
-    desc:'Neuropeptide studied for HPG axis regulation, LH/FSH pulsatility, and reproductive hormone signaling research.',
-    uses:['HPG Axis Research','LH/FSH Regulation','Reproductive Endocrinology'],
-    purity:'98.8% HPLC Verified', coaUrl:'#coa-kisspeptin',
-    specs:{formula:'C63H83N17O14', mw:'1302.44 g/mol', form:'Lyophilized Powder'} },
-
-  { id:25, name:'MT-2 (Melanotan II)', category:'hormonal', categoryLabel:'Hormonal Support', inStock:true,
-    variants:[{mg:'10mg',price:35},{mg:'20mg',price:65}],
-    icon:'☀️', badge:null,
-    desc:'Synthetic melanocortin peptide studied for melanin production, UV protection responses, and libido-related receptor activity.',
-    uses:['Melanin Research','Melanocortin Studies','Pigmentation Research','Libido Studies'],
-    purity:'99.0% HPLC Verified', coaUrl:'#coa-mt2',
-    specs:{formula:'C50H69N15O9', mw:'1024.17 g/mol', form:'Lyophilized Powder'} },
 ];
 
 const categoryMeta = {
-  popular:    { label:'Popular', icon:'🔥', items:['GLOW Stack','KLOW Stack','WOLVERINE Stack','GLP-3 RT','GHK-Cu'] },
-  healing:    { label:'Healing & Recovery', icon:'💪', items:['BPC-157','TB-500','WOLVERINE Stack','GLOW Stack','KLOW Stack'] },
-  weight:     { label:'Weight & Metabolism', icon:'⚖️', items:['GLP-3 RT','Cagrilintide','AOD-9604','GLP1-SM','GLP2-TZ'] },
-  gh:         { label:'Growth Hormone', icon:'🌱', items:['CJC-1295 (No DAC)','CJC-1295 (With DAC)','Ipamorelin','CJC-1295 + Ipamorelin','Sermorelin','IGF-1 LR3'] },
-  antiaging:  { label:'Skin & Anti-Aging', icon:'✨', items:['GHK-Cu','Epithalon','NAD+','MOTS-c'] },
-  cognitive:  { label:'Cognitive & Nootropic', icon:'🧠', items:['Semax','Selank','DSIP'] },
-  hormonal:   { label:'Hormonal Support', icon:'⚡', items:['HCG 5000iu','Kisspeptin','MT-2 (Melanotan II)'] },
+  popular:   { label:'Popular', icon:'🔥', items:['Tirzepatide','Retatrutide','BPC-157','GLOW50','Ipamorelin'] },
+  weight:    { label:'Weight & Metabolism', icon:'⚖️', items:['Tirzepatide','Retatrutide'] },
+  healing:   { label:'Healing & Recovery', icon:'💪', items:['BPC-157','TB-500'] },
+  antiaging: { label:'Skin & Anti-Aging', icon:'✨', items:['GLOW50'] },
+  gh:        { label:'Growth Hormone', icon:'🌱', items:['Tesamorelin','CJC-1295 (No DAC)','Ipamorelin'] },
 };
 
 const labResults = products.map((p,i) => ({
@@ -3657,8 +3898,8 @@ const labResults = products.map((p,i) => ({
 }));
 
 const faqs = [
-  { q: 'Are these products safe for human use?', a: 'No. All products sold by CVPeptides are strictly for laboratory and scientific research purposes only. They are not intended for human consumption, medical use, or veterinary use. By purchasing, you acknowledge this and agree to our terms.' },
-  { q: 'How do I pay, and are there discounts?', a: 'We accept Bitcoin (BTC) and Ethereum (ETH) — these come with a 5% discount automatically applied. We also accept all major credit cards (Visa, Mastercard, Amex, Discover), though credit card payments include a 15% processing fee.' },
+  { q: 'Are these products safe for human use?', a: 'No. All products sold by SageBioLabs are strictly for laboratory and scientific research purposes only. They are not intended for human consumption, medical use, or veterinary use. By purchasing, you acknowledge this and agree to our terms.' },
+  { q: 'How do I pay, and are there discounts?', a: 'We accept Bitcoin (BTC) and Ethereum (ETH) — these come with a 5% discount automatically applied. We also accept all major credit cards (Visa, Mastercard, Amex, Discover).' },
   { q: 'When will my order ship?', a: 'Orders placed before 2pm EST typically ship same day. Priority Next-Day shipping gets your order to you the next business day. Orders of $350 or more qualify for free Priority Next-Day shipping automatically.' },
   { q: 'What shipping options do you offer?', a: 'We offer three shipping tiers: Priority Next-Day ($24.99, free for orders $350+), Express 2-Day ($14.99), and Standard 5–7 Day ($6.99). All orders ship with a tracking number.' },
   { q: 'How do I know your products are pure?', a: 'Every compound we sell is independently tested by a third-party CLIA-certified laboratory using HPLC purity analysis and mass spectrometry confirmation. Full Certificates of Analysis are available on our Lab Results page for every active product.' },
@@ -3743,7 +3984,7 @@ function filterAndGo(cat) {
   setTimeout(() => {
     document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
     const btns = document.querySelectorAll('.filter-btn');
-    const catMap = { all:0, healing:1, weight:2, gh:3, antiaging:4, cognitive:5, hormonal:6 };
+    const catMap = { all:0, popular:0, weight:1, healing:2, antiaging:3, gh:4 };
     if (btns[catMap[cat]]) btns[catMap[cat]].classList.add('active');
     renderProducts(cat);
     pendingShopFilter = 'all';
@@ -3797,7 +4038,7 @@ function applyFilters() {
 }
 
 // ===== PRODUCTS =====
-const popularNames = ['GLOW Stack','KLOW Stack','WOLVERINE Stack','GLP-3 RT','GHK-Cu'];
+const popularNames = ['Tirzepatide','Retatrutide','BPC-157','GLOW50','Ipamorelin'];
 
 function renderProducts(filter) {
   if (filter !== undefined) currentFilter = filter;
@@ -4198,12 +4439,9 @@ function selectPayment(el, type) {
     total -= disc;
     document.getElementById('discountLine').style.display = 'flex';
     document.getElementById('discountAmt').textContent = '-$' + disc.toFixed(2);
-    document.getElementById('feeLine').style.display = 'none';
+
   } else if (type === 'card') {
-    const fee = subtotal * 0.15;
-    total += fee;
-    document.getElementById('feeLine').style.display = 'flex';
-    document.getElementById('feeAmt').textContent = '+$' + fee.toFixed(2);
+
     document.getElementById('discountLine').style.display = 'none';
   }
   document.getElementById('summaryTotal').textContent = '$' + total.toFixed(2);
@@ -4285,17 +4523,17 @@ function switchTab(tab) {
 // ===== REVIEWS =====
 const reviews = [
   { stars:5, text:"BPC-157 arrived fast, packaging was excellent and the COA matched exactly what was listed. Reconstituted cleanly. Will be a repeat customer.", author:"M. Harrington", product:"BPC-157", date:"Feb 2026" },
-  { stars:5, text:"I've ordered from three different suppliers and CVPeptides is the only one that actually provides a real COA with batch-specific numbers. That alone sets them apart.", author:"D. Calloway", product:"TB-500", date:"Feb 2026" },
-  { stars:5, text:"GLP-3 RT came well within the expected window. Purity on the COA was 99.9%. The follow-up email asking for feedback was a nice touch — shows they care.", author:"R. Westfield", product:"GLP-3 RT", date:"Jan 2026" },
+  { stars:5, text:"I've ordered from three different suppliers and SageBioLabs is the only one that actually provides a real COA with batch-specific numbers. That alone sets them apart.", author:"D. Calloway", product:"TB-500", date:"Feb 2026" },
+  { stars:5, text:"Retatrutide came well within the expected window. Purity on the COA was 99.9%. The follow-up email asking for feedback was a nice touch — shows they care.", author:"R. Westfield", product:"Retatrutide", date:"Jan 2026" },
   { stars:4, text:"Solid quality on the Ipamorelin. Lyophilized cake was intact and reconstituted without any cloudiness. Shipping was one day later than expected but otherwise great.", author:"J. Okafor", product:"Ipamorelin", date:"Jan 2026" },
-  { stars:5, text:"The WOLVERINE Stack is legitimately the best value I've found. Both peptides in one order, both with COAs, both arrived cold. Exactly what a researcher needs.", author:"T. Brunner", product:"WOLVERINE Stack", date:"Jan 2026" },
-  { stars:5, text:"CJC-1295 with DAC — pristine white powder, COA showing 98.7% purity. The crypto discount is a bonus. Already placed a second order.", author:"A. Mercer", product:"CJC-1295 (DAC)", date:"Dec 2025" },
-  { stars:5, text:"Ordered the GLOW Stack as part of a collagen and skin research protocol. Arrived in 2 days, all three compounds verified. The COA viewer on the site is a great feature.", author:"S. Nakamura", product:"GLOW Stack", date:"Jan 2026" },
-  { stars:4, text:"NAD+ powder was fine, no complaints. My only minor note is I wish the vials had tamper-evident seals, but the purity check came back clean so no real concern.", author:"P. Anand", product:"NAD+", date:"Feb 2026" },
-  { stars:5, text:"Semax arrived fast and the follow-up email reminded me to store properly. Nice that they actually care about the research outcome and not just the sale.", author:"C. Vollmer", product:"Semax", date:"Jan 2026" },
-  { stars:5, text:"HCG 5000iu — verified, clean, shipped next day. The points system is a genuinely good perk. Already halfway to my first redemption.", author:"L. Engström", product:"HCG 5000iu", date:"Feb 2026" },
-  { stars:5, text:"Cagrilintide was in stock when every other supplier was out. Purity exactly as advertised. The site is also the cleanest peptide shop I've ever used.", author:"B. Torres", product:"Cagrilintide", date:"Dec 2025" },
-  { stars:5, text:"Epithalon came with a detailed COA and the product was exactly as described. Fast shipping, discrete packaging. Will keep ordering from here.", author:"F. Renaud", product:"Epithalon", date:"Jan 2026" },
+  { stars:5, text:"Tirzepatide arrived cold, COA was exactly as advertised at 99.5% purity. The crypto discount is a bonus. Already placed a second order.", author:"A. Mercer", product:"Tirzepatide", date:"Dec 2025" },
+  { stars:5, text:"Ordered the GLOW50 as part of a collagen and skin research protocol. Arrived in 2 days, all three compounds verified. The COA viewer on the site is a great feature.", author:"S. Nakamura", product:"GLOW50", date:"Jan 2026" },
+  { stars:5, text:"Tesamorelin — pristine white powder, COA showing 99.2% purity. Discrete packaging, shipped next day. The site is the cleanest peptide shop I've ever used.", author:"B. Torres", product:"Tesamorelin", date:"Dec 2025" },
+  { stars:5, text:"CJC-1295 No DAC was in stock when every other supplier was out. Purity exactly as advertised. Fast shipping.", author:"C. Vollmer", product:"CJC-1295 (No DAC)", date:"Jan 2026" },
+  { stars:4, text:"TB-500 powder was fine, no complaints. My only minor note is I wish the vials had tamper-evident seals, but the purity check came back clean so no real concern.", author:"P. Anand", product:"TB-500", date:"Feb 2026" },
+  { stars:5, text:"BPC-157 30-vial kit is genuinely the best value I've found. All vials intact, COA verified, arrived cold. Exactly what a researcher needs.", author:"T. Brunner", product:"BPC-157", date:"Jan 2026" },
+  { stars:5, text:"Retatrutide was smooth from order to delivery. The rewards points system is a genuinely good perk — already halfway to my first redemption.", author:"L. Engstrom", product:"Retatrutide", date:"Feb 2026" },
+  { stars:5, text:"Ipamorelin 10mg kit came with a detailed COA and the product was exactly as described. Fast shipping, discrete packaging. Will keep ordering.", author:"F. Renaud", product:"Ipamorelin", date:"Jan 2026" },
 ];
 
 function renderReviews() {
@@ -4398,18 +4636,19 @@ const redeemRewards = [
 ];
 
 const mockOrders = [
-  { id:'CVP-2026-0041', date:'Feb 18, 2026', status:'Delivered', total:187.00, pts:1870, items:[
-    { name:'BPC-157', detail:'10mg · Qty 1', price:64.00 },
-    { name:'TB-500',  detail:'5mg · Qty 1',  price:35.00 },
-    { name:'Ipamorelin', detail:'5mg · Qty 2', price:88.00 },
+  { id:'CVP-2026-0041', date:'Feb 18, 2026', status:'Delivered', total:220.00, pts:2200, items:[
+    { name:'BPC-157',    detail:'10mg · 30 vials · Qty 1', price:56.00 },
+    { name:'TB-500',     detail:'10mg · 30 vials · Qty 1', price:87.00 },
+    { name:'Ipamorelin', detail:'10mg · 10 vials · Qty 1', price:66.00 },
+    { name:'CJC-1295 (No DAC)', detail:'5mg · 10 vials · Qty 1', price:66.00 },
   ]},
-  { id:'CVP-2026-0029', date:'Jan 30, 2026', status:'Delivered', total:340.00, pts:3400, items:[
-    { name:'GLP-3 RT',    detail:'20mg · Qty 1', price:240.00 },
-    { name:'Cagrilintide',detail:'10mg · Qty 1', price:100.00 },
+  { id:'CVP-2026-0029', date:'Jan 30, 2026', status:'Delivered', total:165.00, pts:1650, items:[
+    { name:'Retatrutide',  detail:'10mg · 30 vials · Qty 1', price:92.00 },
+    { name:'Tirzepatide',  detail:'10mg · 30 vials · Qty 1', price:77.00 },
   ]},
-  { id:'CVP-2026-0014', date:'Jan 12, 2026', status:'Delivered', total:89.00, pts:890, items:[
-    { name:'CJC-1295 + Ipamorelin', detail:'5mg+5mg · Qty 1', price:85.00 },
-    { name:'CV Storage Rack', detail:'Qty 1', price:12.99 },
+  { id:'CVP-2026-0014', date:'Jan 12, 2026', status:'Delivered', total:180.00, pts:1800, items:[
+    { name:'GLOW50',      detail:'20 vials · Qty 1', price:92.00 },
+    { name:'Tesamorelin', detail:'10mg · 30 vials · Qty 1', price:92.00 },
   ]},
 ];
 
@@ -4604,27 +4843,27 @@ attachFlyoutListeners();
   <div class="policy-body">
     <div class="policy-section">
       <h2>1. Acceptance of Terms</h2>
-      <p>By accessing or purchasing from CVPeptides, you agree to be bound by these Terms & Conditions. If you do not agree to these terms, do not use this site or purchase our products. CVPeptides reserves the right to update these terms at any time.</p>
+      <p>By accessing or purchasing from SageBioLabs, you agree to be bound by these Terms & Conditions. If you do not agree to these terms, do not use this site or purchase our products. SageBioLabs reserves the right to update these terms at any time.</p>
     </div>
     <div class="policy-section">
       <h2>2. Research Use Only</h2>
-      <p>All products sold by CVPeptides are strictly for in vitro laboratory and scientific research use only. They are <strong>not</strong> intended for human consumption, medical treatment, veterinary use, or any other use. By purchasing, you represent and warrant that you are a qualified researcher or institution with appropriate facilities and expertise to safely handle these compounds.</p>
+      <p>All products sold by SageBioLabs are strictly for in vitro laboratory and scientific research use only. They are <strong>not</strong> intended for human consumption, medical treatment, veterinary use, or any other use. By purchasing, you represent and warrant that you are a qualified researcher or institution with appropriate facilities and expertise to safely handle these compounds.</p>
     </div>
     <div class="policy-section">
       <h2>3. Age Requirement</h2>
-      <p>You must be at least 18 years of age to purchase from CVPeptides. By completing a purchase, you confirm that you meet this age requirement.</p>
+      <p>You must be at least 18 years of age to purchase from SageBioLabs. By completing a purchase, you confirm that you meet this age requirement.</p>
     </div>
     <div class="policy-section">
       <h2>4. FDA Disclaimer</h2>
-      <p>The statements made on this website have not been evaluated by the U.S. Food and Drug Administration. CVPeptides is not a compounding pharmacy or outsourcing facility as defined under 503A or 503B of the Federal Food, Drug, and Cosmetic Act. No products are approved for any medical indication.</p>
+      <p>The statements made on this website have not been evaluated by the U.S. Food and Drug Administration. SageBioLabs is not a compounding pharmacy or outsourcing facility as defined under 503A or 503B of the Federal Food, Drug, and Cosmetic Act. No products are approved for any medical indication.</p>
     </div>
     <div class="policy-section">
       <h2>5. Limitation of Liability</h2>
-      <p>CVPeptides shall not be liable for any direct, indirect, incidental, or consequential damages arising from the purchase, handling, or use of our products. The purchaser assumes full responsibility for all risk associated with handling, use, and regulatory compliance of purchased compounds.</p>
+      <p>SageBioLabs shall not be liable for any direct, indirect, incidental, or consequential damages arising from the purchase, handling, or use of our products. The purchaser assumes full responsibility for all risk associated with handling, use, and regulatory compliance of purchased compounds.</p>
     </div>
     <div class="policy-section">
       <h2>6. Intellectual Property</h2>
-      <p>All content on this website, including text, images, logos, and design, is the property of CVPeptides and may not be reproduced without written permission.</p>
+      <p>All content on this website, including text, images, logos, and design, is the property of SageBioLabs and may not be reproduced without written permission.</p>
     </div>
     <div class="policy-section">
       <h2>7. Governing Law</h2>
@@ -4635,7 +4874,7 @@ attachFlyoutListeners();
       <p>Questions regarding these terms may be directed to: <strong><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="a3cfc6c4c2cfe3c0d5d3c6d3d7cac7c6d08dc0ccce">[email&#160;protected]</a></strong></p>
     </div>
   </div>
-  <footer><div class="footer-bottom" style="border:none;padding:2rem 4rem;"><div class="footer-disclaimer">© 2026 CVPeptides — All products for research use only.</div></div></footer>
+  <footer><div class="footer-bottom" style="border:none;padding:2rem 4rem;"><div class="footer-disclaimer">© 2026 SageBioLabs — All products for research use only.</div></div></footer>
 </div>
 
 <!-- ==================== PRIVACY PAGE ==================== -->
@@ -4675,7 +4914,7 @@ attachFlyoutListeners();
       <p>We may update this policy periodically. Continued use of the site after changes constitutes acceptance of the updated policy.</p>
     </div>
   </div>
-  <footer><div class="footer-bottom" style="border:none;padding:2rem 4rem;"><div class="footer-disclaimer">© 2026 CVPeptides — All products for research use only.</div></div></footer>
+  <footer><div class="footer-bottom" style="border:none;padding:2rem 4rem;"><div class="footer-disclaimer">© 2026 SageBioLabs — All products for research use only.</div></div></footer>
 </div>
 
 <!-- ==================== SHIPPING PAGE ==================== -->
@@ -4713,7 +4952,7 @@ attachFlyoutListeners();
     </div>
     <div class="policy-section">
       <h2>Discreet Packaging</h2>
-      <p>We understand that privacy matters. Every order from CVPeptides ships in plain, unmarked outer packaging with no reference to CVPeptides, peptides, or research compounds anywhere on the outside of the box. The return address uses a neutral business name. Your order contents are your business — we keep it that way.</p>
+      <p>We understand that privacy matters. Every order from SageBioLabs ships in plain, unmarked outer packaging with no reference to SageBioLabs, peptides, or research compounds anywhere on the outside of the box. The return address uses a neutral business name. Your order contents are your business — we keep it that way.</p>
     </div>
     <div class="policy-section">
       <h2>Packaging</h2>
@@ -4725,14 +4964,14 @@ attachFlyoutListeners();
     </div>
     <div class="policy-section">
       <h2>International Shipping</h2>
-      <p>At this time, CVPeptides ships to U.S. addresses only. International shipping is not currently available. It is the customer's responsibility to ensure compliance with all applicable local laws regarding the import of research compounds.</p>
+      <p>At this time, SageBioLabs ships to U.S. addresses only. International shipping is not currently available. It is the customer's responsibility to ensure compliance with all applicable local laws regarding the import of research compounds.</p>
     </div>
     <div class="policy-section">
       <h2>Lost or Damaged Shipments</h2>
       <p>If your order arrives damaged or is lost in transit, contact us within 48 hours at <strong><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="dcafa9acacb3aea89cbfaaacb9aca8b5b8b9aff2bfb3b1">[email&#160;protected]</a></strong> with your order number and photos of any damage.</p>
     </div>
   </div>
-  <footer><div class="footer-bottom" style="border:none;padding:2rem 4rem;"><div class="footer-disclaimer">© 2026 CVPeptides — All products for research use only.</div></div></footer>
+  <footer><div class="footer-bottom" style="border:none;padding:2rem 4rem;"><div class="footer-disclaimer">© 2026 SageBioLabs — All products for research use only.</div></div></footer>
 </div>
 
 <!-- ==================== RETURNS PAGE ==================== -->
@@ -4774,7 +5013,7 @@ attachFlyoutListeners();
       <p>Questions? Reach us at <strong><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="2a595f5a5a45585e6a495c5a4f5a5e434e4f5904494547">[email&#160;protected]</a></strong></p>
     </div>
   </div>
-  <footer><div class="footer-bottom" style="border:none;padding:2rem 4rem;"><div class="footer-disclaimer">© 2026 CVPeptides — All products for research use only.</div></div></footer>
+  <footer><div class="footer-bottom" style="border:none;padding:2rem 4rem;"><div class="footer-disclaimer">© 2026 SageBioLabs — All products for research use only.</div></div></footer>
 </div>
 
 <!-- ==================== REVIEWS PAGE ==================== -->
@@ -4825,14 +5064,14 @@ attachFlyoutListeners();
     <div class="reviews-page-grid" id="reviewsPageGrid"></div>
   </div>
 
-  <footer><div class="footer-bottom" style="border:none;padding:2rem 4rem;"><div class="footer-disclaimer">© 2026 CVPeptides — All products for research use only.</div></div></footer>
+  <footer><div class="footer-bottom" style="border:none;padding:2rem 4rem;"><div class="footer-disclaimer">© 2026 SageBioLabs — All products for research use only.</div></div></footer>
 </div>
 
 <!-- COA MODAL -->
 <div class="coa-modal-overlay" id="coaModal" onclick="if(event.target===this)closeCOA()">
   <div class="coa-modal">
     <div class="coa-header">
-      <div class="coa-header-logo">CV<span>Peptides</span></div>
+      <div class="coa-header-logo"><span class="logo-sage">Sage</span><span class="logo-bio">BioLabs</span></div>
       <button class="coa-close" onclick="closeCOA()">✕</button>
       <h2 id="coaProductName">BPC-157</h2>
       <p>Certificate of Analysis · Independent Third-Party Testing</p>
@@ -4882,7 +5121,7 @@ attachFlyoutListeners();
         </tbody>
       </table>
       <div class="coa-footer-note">
-        \u26a0\ufe0f This product is intended for in vitro research use only by qualified professionals. It is NOT approved for human or veterinary use. This document has not been evaluated by the FDA. CVPeptides is not a compounding pharmacy. Purchaser assumes full responsibility for safe handling and legal compliance.
+        \u26a0\ufe0f This product is intended for in vitro research use only by qualified professionals. It is NOT approved for human or veterinary use. This document has not been evaluated by the FDA. SageBioLabs is not a compounding pharmacy. Purchaser assumes full responsibility for safe handling and legal compliance.
       </div>
       <div class="coa-actions">
         <button class="btn-gold" onclick="window.print()">&#128424; Print / Save PDF</button>
@@ -4893,4 +5132,4 @@ attachFlyoutListeners();
 </div>
 
 </body>
-</html>
+</html</div>
